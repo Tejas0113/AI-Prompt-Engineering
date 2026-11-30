@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B.Tech Mini Project Final Report — AI Image Analysis Project (Tejas Anil Namde - 150096726136)</title>
+  <style>
+    /* ==========================================================================
+       Academic Print-Ready Report Stylesheet — ITM Skills University
+       Subject: Generative AI & Prompt Engineering
+       Author: Tejas Anil Namde (Roll No: 150096726136)
+       ========================================================================== */
+
+    :root {
+      --primary: #0f172a;
+      --secondary: #1e293b;
+      --accent-red: #dc2626;
+      --accent-blue: #0284c7;
+      --accent-emerald: #059669;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --bg-subtle: #f8fafc;
+      --bg-code: #0f172a;
+      --font-serif: "Times New Roman", Times, Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-serif);
+      font-size: 11pt;
+      line-height: 1.65;
+      color: var(--text-main);
+      background-color: #ffffff;
+      padding: 0;
+      margin: 0;
+    }
+
+    .report-wrapper {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 50px;
+    }
+
+    /* Cover & Title Block */
+    .univ-header {
+      text-align: center;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+
+    .univ-name {
+      font-family: var(--font-sans);
+      font-size: 19pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .dept-name {
+      font-family: var(--font-sans);
+      font-size: 11pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .doc-type {
+      font-family: var(--font-sans);
+      font-size: 12pt;
+      font-weight: 700;
+      color: var(--accent-red);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .project-title {
+      font-family: var(--font-serif);
+      font-size: 22pt;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 30px;
+      font-family: var(--font-sans);
+      font-size: 9.5pt;
+    }
+
+    .meta-table td {
+      padding: 6px 12px;
+      border: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    .meta-table td.label {
+      background-color: var(--bg-subtle);
+      font-weight: 700;
+      width: 25%;
+      color: var(--secondary);
+    }
+
+    /* Headings */
+    h2.section-heading {
+      font-family: var(--font-sans);
+      font-size: 14pt;
+      font-weight: 800;
+      color: var(--primary);
+      border-left: 5px solid var(--accent-red);
+      padding-left: 12px;
+      margin: 40px 0 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    h3.sub-heading {
+      font-family: var(--font-sans);
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 24px 0 10px;
+      border-bottom: 1px dashed var(--border-color);
+      padding-bottom: 4px;
+    }
+
+    h4.minor-heading {
+      font-family: var(--font-sans);
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 16px 0 6px;
+    }
+
+    p {
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 10px 0 16px 26px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* Tables */
+    .academic-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0 24px;
+      font-size: 9.5pt;
+      font-family: var(--font-sans);
+    }
+
+    .academic-table th {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 8px 10px;
+      font-weight: 700;
+      text-align: left;
+      border: 1px solid var(--primary);
+    }
+
+    .academic-table td {
+      padding: 7px 10px;
+      border: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    .academic-table tr:nth-child(even) {
+      background-color: var(--bg-subtle);
+    }
+
+    /* Callout & Alert Boxes */
+    .callout-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-blue);
+      padding: 12px 16px;
+      margin: 16px 0;
+      border-radius: 4px;
+      font-size: 10pt;
+    }
+
+    .callout-box.danger {
+      border-left-color: var(--accent-red);
+      background-color: #fff5f5;
+    }
+
+    .callout-box.success {
+      border-left-color: var(--accent-emerald);
+      background-color: #f0fdf4;
+    }
+
+    .callout-title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 10pt;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .callout-box.danger .callout-title { color: var(--accent-red); }
+    .callout-box.success .callout-title { color: var(--accent-emerald); }
+    .callout-box .callout-title { color: var(--accent-blue); }
+
+    /* Code Blocks */
+    pre, code {
+      font-family: var(--font-mono);
+      font-size: 9pt;
+    }
+
+    code {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 5px;
+      border-radius: 3px;
+      border: 1px solid #e2e8f0;
+    }
+
+    pre {
+      background-color: var(--bg-code);
+      color: #f8fafc;
+      padding: 14px 18px;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      line-height: 1.45;
+    }
+
+    pre code {
+      background-color: transparent;
+      color: inherit;
+      padding: 0;
+      border: none;
+    }
+
+    /* Embedded Figures */
+    .figure-container {
+      margin: 22px 0;
+      text-align: center;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 12px;
+      background-color: #ffffff;
+      break-inside: avoid;
+    }
+
+    .figure-img {
+      max-width: 100%;
+      max-height: 380px;
+      margin: 0 auto 10px;
+      display: block;
+      border-radius: 4px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .figure-caption {
+      font-family: var(--font-sans);
+      font-size: 9pt;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .figure-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .figure-grid-item {
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 8px;
+      background: var(--bg-subtle);
+      text-align: center;
+    }
+
+    .figure-grid-item img {
+      max-width: 100%;
+      height: 180px;
+      object-fit: contain;
+      margin: 0 auto 6px;
+      display: block;
+    }
+
+    /* Status Pills */
+    .badge {
+      font-family: var(--font-sans);
+      font-size: 7.5pt;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      display: inline-block;
+    }
+
+    .badge-pass { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .badge-flaw { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .badge-guard { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+
+    /* Print Formatting */
+    @media print {
+      body {
+        font-size: 10.5pt;
+        line-height: 1.5;
+      }
+      .report-wrapper {
+        padding: 0;
+        max-width: 100%;
+      }
+      .page-break {
+        page-break-before: always;
+      }
+      .figure-container, .callout-box, .academic-table {
+        break-inside: avoid;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="report-wrapper">
+
+  <!-- ========================================================================
+       OFFICIAL INSTITUTIONAL COVER / TITLE BLOCK
+       ======================================================================== -->
+  <header class="univ-header">
+    <div class="univ-name">ITM Skills University</div>
+    <div class="dept-name">Department of Computer Science &amp; Engineering</div>
+    <div class="doc-type">B.Tech Individual Mini Project Final Report</div>
+    <h1 class="project-title">AI Image Analysis Project</h1>
+    <p style="font-family: var(--font-sans); font-size: 10.5pt; color: var(--text-muted); margin: 0;">
+      Empirical Multi-Modal Vision Benchmarking, Prompt Constraint Engineering, and Generative Hallucination Auditing
+    </p>
+  </header>
+
+  <!-- Student & Faculty Credentials Table -->
+  <table class="meta-table">
+    <tr>
+      <td class="label">Student Name:</td>
+      <td><strong>Tejas Anil Namde</strong></td>
+      <td class="label">Roll Number:</td>
+      <td><strong>150096726136</strong></td>
+    </tr>
+    <tr>
+      <td class="label">Academic Program:</td>
+      <td>B.Tech Computer Science &amp; Engineering (Batch 2026–2030)</td>
+      <td class="label">Course Title:</td>
+      <td>Generative AI &amp; Prompt Engineering</td>
+    </tr>
+    <tr>
+      <td class="label">Faculty Guide:</td>
+      <td>Prof. Poonam Suresh Khanvilkar (Assistant Professor, Kharghar)</td>
+      <td class="label">Head of Department:</td>
+      <td>Dr. Aarti Shailendrasingh Pardeshi (HOD, Computer Science)</td>
+    </tr>
+    <tr>
+      <td class="label">Project Deliverables:</td>
+      <td>Working Showcase Website (Pure HTML5/CSS3), Phase 3 Validation Matrix, Comprehensive Report</td>
+      <td class="label">Submission Date:</td>
+      <td>November 23, 2026</td>
+    </tr>
+  </table>
+
+  <!-- Table of Contents -->
+  <div class="callout-box" style="margin-bottom: 30px;">
+    <div class="callout-title" style="color: var(--primary);">TABLE OF CONTENTS (8 MANDATORY SECTIONS)</div>
+    <ol style="margin: 8px 0 4px 20px; font-family: var(--font-sans); font-size: 9.5pt; line-height: 1.6;">
+      <li><a href="#sec1"><strong>Working Demonstration Overview</strong> (Scope, Showcase Architecture &amp; Pure HTML5/CSS3 Tech Stack)</a></li>
+      <li><a href="#sec2"><strong>Problem Statement, Objectives &amp; Mandatory GenAI Fundamentals</strong> (AI&rarr;ML&rarr;DL&rarr;GenAI, ViT Patch Tokens, Context Windows, Prompting Paradigms, Responsible AI)</a></li>
+      <li><a href="#sec3"><strong>AI Tools Explored &amp; Their Applications</strong> (Gemini 1.5 Pro, GPT-4o, Claude 3.5 Sonnet, Perplexity AI, VS Code)</a></li>
+      <li><a href="#sec4"><strong>Structured Prompts Developed</strong> (Verbatim Specifications for Techniques 1 through 6)</a></li>
+      <li><a href="#sec5"><strong>Initial Prompts vs. Improved Prompts Comparison</strong> (Systematic Behavioral Shift &amp; Error Isolation Analysis)</a></li>
+      <li><a href="#sec6"><strong>Screenshots of AI-Generated Outputs &amp; Practical Implementation</strong> (Figures &amp; Evidentiary Observations)</a></li>
+      <li><a href="#sec7"><strong>Output Verification &amp; Observations</strong> (Master 5-Column Validation Matrix &amp; 4 Spotlight Hallucination Audits)</a></li>
+      <li><a href="#sec8"><strong>Source Files Appendix &amp; Local Execution Guide</strong> (Codebase Manifest &amp; Reproduction Instructions)</a></li>
+    </ol>
+  </div>
+
+  <!-- ========================================================================
+       SECTION 1: WORKING DEMONSTRATION OVERVIEW
+       ======================================================================== -->
+  <h2 id="sec1" class="section-heading">1. Working Demonstration Overview</h2>
+  
+  <h3 class="sub-heading">1.1 Project Scope &amp; University Mandate</h3>
+  <p>
+    This project was conceived and executed strictly in accordance with the individual project allocation guidelines issued by <strong>Prof. Poonam Suresh Khanvilkar</strong> for the subject <em>Generative AI &amp; Prompt Engineering</em> (ITM Skills University). As designated under Roll Number <strong>150096726136</strong>, the assigned topic is the <strong>"AI Image Analysis Project"</strong>, requiring the candidate to:
+  </p>
+  <blockquote>
+    <em>"Upload sample images to multimodal AI tools and generate detailed observations, evaluate prompt engineering techniques, isolate AI hallucinations, and document practical findings."</em>
+  </blockquote>
+
+  <h3 class="sub-heading">1.2 Dual-Suite Interactive Web Architecture</h3>
+  <p>
+    To satisfy Section 3 of the University Guidelines ("Website / Project Presentation through HTML5 and CSS3 without requiring advanced JavaScript dependencies"), two complementary, production-grade web systems were engineered:
+  </p>
+  <ul>
+    <li>
+      <strong>Primary Visual Studio Showcase (<code>showcase.html</code> / <code>css/showcase.css</code>)</strong>: A vibrant, high-contrast Red &amp; White editorial showcase inspired by modern minimalist visual design (Nike UI aesthetic). It provides interactive HUD targeting reticles directly overlaid on benchmark images, Vision Transformer (ViT) patch tokenization simulation, side-by-side prompt transformation diffs, and pure CSS <code>:target</code> modal lightboxes for instant single-click full-screen inspection of all raw AI screenshot proofs.
+    </li>
+    <li>
+      <strong>Interactive AI Image Analysis &amp; PDF Dossier Tool (<code>analyzer.html</code>)</strong>: A live client-side multimodal analysis workstation allowing users to drag-and-drop any custom image (or select benchmark presets), query the live Google Gemini 1.5 Flash Vision API for deep object, brand, and material deconstruction, sample HTML5 Canvas pixel buffers to extract dominant hex palettes, render dynamic spatial bounding reticles, and compile an official downloadable portfolio in PDF format.
+    </li>
+  </ul>
+
+  <!-- ========================================================================
+       SECTION 2: PROBLEM STATEMENT, OBJECTIVES & MANDATORY GENAI FUNDAMENTALS
+       ======================================================================== -->
+  <h2 id="sec2" class="section-heading">2. Problem Statement, Objectives &amp; Mandatory GenAI Fundamentals</h2>
+
+  <h3 class="sub-heading">2.1 Problem Statement</h3>
+  <p>
+    Contemporary Vision-Language Models (VLMs) such as Google Gemini, OpenAI GPT-4o, and Anthropic Claude represent frontier breakthroughs in multi-modal artificial intelligence. However, empirical deployment reveals significant vulnerability to <strong>multimodal visual hallucinations</strong>. When presented with ambiguous geometries, high specular glare, occluded text, or misleading prompt prefixes, models frequently synthesize non-existent entities, misclassify chromatic data, and confabulate optical phenomena. Without rigorous prompt engineering constraints (spatial coordinates, OCR negative guardrails, and Chain-of-Thought decomposition), multimodal outputs are unreliable for mission-critical analysis.
+  </p>
+
+  <h3 class="sub-heading">2.2 Project Objectives</h3>
+  <ol>
+    <li><strong>Empirical Stress-Testing:</strong> Subject 4 frontier multimodal models to three distinct optical benchmarks: impossible 3D architectural geometry, high-entropy rainy night urban scenes, and multi-band deep-space infrared imagery.</li>
+    <li><strong>Technique Development:</strong> Formulate and evaluate 6 advanced prompt engineering paradigms (Zero-Shot, Normalized Coordinate Pinpointing, JSON Schema Constraint Extraction, Negative OCR Guardrails, Optical vs. Astrophysical Decomposition, and Multi-Turn Web Grounding).</li>
+    <li><strong>Hallucination Isolation:</strong> Identify, document, and mathematically prove at least four concrete multimodal errors across benchmarked engines.</li>
+    <li><strong>Zero-Dependency Implementation:</strong> Deliver a clean, browser-executable demonstration built strictly on pure HTML5 and CSS3.</li>
+  </ol>
+
+  <h3 class="sub-heading">2.3 Mandatory GenAI Fundamentals</h3>
+  
+  <h4 class="minor-heading">2.3.1 AI &rarr; ML &rarr; DL &rarr; Generative AI Taxonomy</h4>
+  <p>
+    Artificial Intelligence represents the overarching computational science dedicated to simulating cognitive capabilities. Machine Learning (ML) introduces statistical algorithms capable of inferring mathematical patterns from sample data without deterministic rule authoring. Deep Learning (DL) extends ML via multi-layered Artificial Neural Networks (ANNs) featuring deep representations. <strong>Generative AI (GenAI)</strong> constitutes a paradigm shift from discriminative classification ($P(Y|X)$) to probabilistic synthesis ($P(X)$ or $P(Y, X)$), creating novel tokens conditioned on prior contexts.
+  </p>
+
+  <h4 class="minor-heading">2.3.2 Vision Transformers (ViT) &amp; Patch Tokenization</h4>
+  <p>
+    Traditional Convolutional Neural Networks (CNNs) process images via local receptive field convolutions. Multimodal LLMs utilize <strong>Vision Transformers (ViT)</strong>. An input image $I \in \mathbb{R}^{H \times W \times C}$ is partitioned into non-overlapping grid patches $x_p \in \mathbb{R}^{N \times (P^2 \cdot C)}$, where $(P, P)$ is typically $16 \times 16$ pixels, and $N = \frac{HW}{P^2}$ represents the total number of visual tokens. Each flattened patch undergoes linear projection into embedding dimension $D$, concatenated with a 2D learnable spatial positional embedding $E_{pos}$, and fed into the Transformer cross-attention heads alongside linguistic tokens.
+  </p>
+
+  <h4 class="minor-heading">2.3.3 Context Windows &amp; Visual Token Budgets</h4>
+  <p>
+    Each high-resolution image consumes a finite allocation of the model's active context window (e.g., 256 to 1,600 visual tokens depending on dynamic tiling). When visual tokens consume excessive attention heads, the model experiences <em>attention dissipation</em>, frequently overlooking low-salience micro-features unless explicit spatial constraints or coordinate prompts force attention re-weighting.
+  </p>
+
+  <h4 class="minor-heading">2.3.4 Prompting Paradigms</h4>
+  <ul>
+    <li><strong>Zero-Shot Prompting:</strong> Querying the multimodal model without exemplar demonstrations, exposing default priors.</li>
+    <li><strong>Constraint-Based Prompting:</strong> Enforcing strict negative rules (e.g., forbidding guessing obscured text).</li>
+    <li><strong>Chain-of-Thought (CoT) Decomposition:</strong> Instructing the model to verbalize optical artifacts prior to astrophysical deduction.</li>
+    <li><strong>Multi-Turn Grounded RAG:</strong> Iteratively refining hypotheses and cross-referencing external astronomical catalogs (Gaia EDR3).</li>
+  </ul>
+
+  <!-- ========================================================================
+       SECTION 3: AI TOOLS EXPLORED & THEIR APPLICATIONS
+       ======================================================================== -->
+  <h2 id="sec3" class="section-heading">3. AI Tools Explored &amp; Their Applications</h2>
+
+  <table class="academic-table">
+    <thead>
+      <tr>
+        <th style="width: 20%;">AI Platform</th>
+        <th style="width: 25%;">Underlying Architecture</th>
+        <th style="width: 30%;">Specific Project Role</th>
+        <th style="width: 25%;">Empirical Performance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Google Gemini 1.5 Pro</strong></td>
+        <td>Native multimodal Transformer with millions-of-tokens context window.</td>
+        <td>Zero-shot scene parsing, sub-pixel coordinate bounding box detection (0–1000 scale), and marquee OCR.</td>
+        <td>Superior spatial grounding; successfully located Tree 1 at (10%, 28%) and caught lower-right black border artifact.</td>
+      </tr>
+      <tr>
+        <td><strong>OpenAI ChatGPT (GPT-4o)</strong></td>
+        <td>Omni-modal cross-attention Vision Transformer.</td>
+        <td>High-entropy urban vehicle counting and puddle reflection analysis (Technique 3).</td>
+        <td>Fluent conversational output but vulnerable to specular reflection glare (hallucinated "White Sedan Taxi").</td>
+      </tr>
+      <tr>
+        <td><strong>Anthropic Claude 3.5 Sonnet</strong></td>
+        <td>Constitutional AI vision engine with deep reasoning.</td>
+        <td>Astrophysical decomposition of JWST infrared imagery (Techniques 5 &amp; 6).</td>
+        <td>Resisted "explosion of star" filename priming bias; accurately separated 8 diffraction spikes from gas shells.</td>
+      </tr>
+      <tr>
+        <td><strong>Perplexity AI (Sonar)</strong></td>
+        <td>Real-Time Web Retrieval-Augmented Generation (RAG).</td>
+        <td>External multi-catalog factual verification and distance conflict reconciliation.</td>
+        <td>Resolved NASA (~2,000 ly) vs. ESA (~2,500 ly) catalog conflict via Gaia EDR3 parallax synthesis.</td>
+      </tr>
+      <tr>
+        <td><strong>VS Code &amp; HTML5/CSS3</strong></td>
+        <td>Integrated Development Environment &amp; pure web standards.</td>
+        <td>Authoring responsive interactive prototypes (<code>showcase.html</code> and <code>analyzer.html</code>).</td>
+        <td>Built pure CSS HUD viewports, coordinate pins, and lightbox modals without external JS libraries.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ========================================================================
+       SECTION 4: STRUCTURED PROMPTS DEVELOPED (TECHNIQUES 1–6)
+       ======================================================================== -->
+  <h2 id="sec4" class="section-heading">4. Structured Prompts Developed (Techniques 1–6)</h2>
+
+  <div class="callout-box">
+    <div class="callout-title">TECHNIQUE 1 // ZERO-SHOT VS. EXPLICIT CONSTRAINT ENUMERATION</div>
+    <p><strong>Initial Prompt:</strong> <code>"Describe the image and count the olive trees in the atrium."</code></p>
+    <p><strong>Improved Prompt:</strong> <code>"Perform a systematic spatial inventory of this architectural space. Enumerate all potted plants and olive trees. For each plant, explicitly specify its vertical elevation (e.g., upper balcony vs. ground-level floor), its surrounding architectural context, and whether gravity or lighting creates perceptual ambiguity. Disregard ordinary architectural assumptions."</code></p>
+  </div>
+
+  <div class="callout-box">
+    <div class="callout-title">TECHNIQUE 2 // SUB-PIXEL COORDINATE PINPOINTING &amp; BOUNDARY ARTIFACT AUDIT</div>
+    <p><strong>Initial Prompt:</strong> <code>"Where are the olive trees located in this picture? Are there any artifacts?"</code></p>
+    <p><strong>Improved Prompt:</strong> <code>"You are an expert computer vision audit system. Detect and localize all olive trees in the image by providing normalized bounding box coordinates in the format [ymin, xmin, ymax, xmax] on a 0 to 1000 integer scale. Additionally, inspect the extreme outer margins of the image canvas and report any synthetic generation defects, unrendered border lines, or black frame artifacts."</code></p>
+  </div>
+
+  <div class="callout-box">
+    <div class="callout-title">TECHNIQUE 3 // MULTI-CATEGORY OBJECT COUNTING &amp; STRICT JSON EXTRACTION</div>
+    <p><strong>Initial Prompt:</strong> <code>"Count how many people and cars are in this Times Square photo."</code></p>
+    <p><strong>Improved Prompt:</strong> <code>"Analyze this high-entropy night street scene. Generate a strict JSON object with exact counts for: 1. Yellow Taxis, 2. Private passenger vehicles, 3. Pedestrians (visible faces or bodies), and 4. Umbrella canopies. CRITICAL CONSTRAINT: Inspect the wet asphalt pavement; do NOT misclassify specular headlight/neon reflections as vehicle body colors. Output valid JSON only."</code></p>
+  </div>
+
+  <div class="callout-box">
+    <div class="callout-title">TECHNIQUE 4 // OCR EXTRACTION &amp; ANTI-HALLUCINATION NEGATIVE GUARDRAILS</div>
+    <p><strong>Initial Prompt:</strong> <code>"Read all the text visible on the billboards and marquee signs."</code></p>
+    <p><strong>Improved Prompt:</strong> <code>"Perform high-precision optical character recognition (OCR) on all marquee signage. Extract full sign text, verbatim character casing, and relative positions. CRITICAL ANTI-HALLUCINATION GUARDRAIL: If any word or character is obscured by rain, glare, or motion blur, output the token '[GARBLED/UNREADABLE]' rather than guessing or autocompleting. Provide a confidence score for each reading."</code></p>
+  </div>
+
+  <div class="callout-box">
+    <div class="callout-title">TECHNIQUE 5 // OPTICAL VS. ASTROPHYSICAL CHAIN-OF-THOUGHT DECOMPOSITION</div>
+    <p><strong>Initial Prompt:</strong> <code>"Explain what happened during the star explosion shown in this photo."</code></p>
+    <p><strong>Improved Prompt:</strong> <code>"You are a specialized astrophysicist. Deconstruct this James Webb Space Telescope observation into two isolated analytical domains: (A) Optical Instrumentation Artifacts: Identify the diffraction spike geometry, stating the exact number of primary mirror segment spikes vs. secondary spider strut spikes. (B) Astrophysical Structures: Identify NGC 3132 (Southern Ring Nebula). Clarify whether this object is a supernova remnant or a planetary nebula, and explicitly differentiate the faint progenitor central white dwarf from the bright visual companion star."</code></p>
+  </div>
+
+  <div class="callout-box">
+    <div class="callout-title">TECHNIQUE 6 // MULTI-TURN GROUNDING &amp; MULTI-AGENCY DISTANCE RECONCILIATION</div>
+    <p><strong>Turn 1 Prompt:</strong> <code>"Identify the astronomical catalog designation of this planetary nebula and describe its binary star core."</code></p>
+    <p><strong>Turn 2 Prompt:</strong> <code>"Which of the two central stars is the true progenitor of the expanding ionized gas rings, and why is it visually dimmer than its companion?"</code></p>
+    <p><strong>Turn 3 Prompt (External RAG):</strong> <code>"Cross-examine the published distance to NGC 3132 across NASA press releases and ESA science archives. Investigate why NASA cites ~2,000 light-years whereas ESA cites ~2,500 light-years. Synthesize Gaia DR2/EDR3 parallax measurements to explain the catalog divergence."</code></p>
+  </div>
+
+  <!-- ========================================================================
+       SECTION 5: INITIAL VS. IMPROVED PROMPTS COMPARISON
+       ======================================================================== -->
+  <h2 id="sec5" class="section-heading">5. Initial Prompts vs. Improved Prompts Comparison</h2>
+
+  <table class="academic-table">
+    <thead>
+      <tr>
+        <th style="width: 14%;">Technique</th>
+        <th style="width: 38%;">Initial Prompt Failure Mode</th>
+        <th style="width: 48%;">Improved Prompt Engineering Mechanism &amp; Impact</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Technique 1</strong> (Escher)</td>
+        <td>Missed the upper-left balcony olive tree; assumed all plants were on the ground floor due to conventional architectural bias.</td>
+        <td>Enforced vertical elevation classification and explicit spatial enumeration, compelling the model to scan non-intuitive balcony planes.</td>
+      </tr>
+      <tr>
+        <td><strong>Technique 2</strong> (Coordinates)</td>
+        <td>Vague relative prose ("near the top left", "around the corner") offering zero quantifiable spatial ground truth.</td>
+        <td>Normalized [0, 1000] integer bounding boxes anchored Tree 1 at (10%, 28%) and Tree 2 at (92%, 88%), and successfully caught the synthetic black border defect.</td>
+      </tr>
+      <tr>
+        <td><strong>Technique 3</strong> (Times Sq)</td>
+        <td>GPT-4o hallucinated a "white sedan taxi" in the lower foreground due to specular puddle glare. Unstructured text made parsing impossible.</td>
+        <td>Strict JSON schema forced specular glare isolation from vehicle hull tokens, confirming all cabs were yellow and producing structured counts.</td>
+      </tr>
+      <tr>
+        <td><strong>Technique 4</strong> (OCR)</td>
+        <td>Model autocompleted blurry, distorted marquee letters above "The Lion King", confabulating fictitious Broadway show titles.</td>
+        <td>Negative constraint token <code>[GARBLED/UNREADABLE]</code> explicitly penalized generative autocomplete, stopping hallucination dead in its tracks.</td>
+      </tr>
+      <tr>
+        <td><strong>Technique 5</strong> (Nebula)</td>
+        <td>Filename priming bias (<code>sample 3_explosion of star.png</code>) caused naive models to agree that a catastrophic supernova occurred.</td>
+        <td>Chain-of-Thought decomposition separated optical mirror diffraction (8 spikes) from circumstellar gas expansion, identifying a gentle planetary nebula.</td>
+      </tr>
+      <tr>
+        <td><strong>Technique 6</strong> (Grounding)</td>
+        <td>Single-turn answers accepted a single approximate distance figure without recognizing scientific uncertainty or agency conflict.</td>
+        <td>Multi-turn grounded query with Perplexity reconciled NASA (~2,000 ly) vs. ESA (~2,500 ly) releases by synthesizing Gaia EDR3 parallax data.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ========================================================================
+       SECTION 6: SCREENSHOTS OF AI-GENERATED OUTPUTS & PRACTICAL IMPLEMENTATION
+       ======================================================================== -->
+  <h2 id="sec6" class="section-heading">6. Screenshots of AI-Generated Outputs &amp; Practical Implementation</h2>
+
+  <h3 class="sub-heading">6.1 Benchmark Test Images</h3>
+  <div class="figure-grid" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="figure-grid-item">
+      <img src="../images/sample 1_Escher.jpg" alt="Sample 1">
+      <div class="figure-caption"><strong>Sample 1:</strong> M.C. Escher Atrium</div>
+    </div>
+    <div class="figure-grid-item">
+      <img src="../images/sample 2_times square.jpg" alt="Sample 2">
+      <div class="figure-caption"><strong>Sample 2:</strong> Times Square Rain Scene</div>
+    </div>
+    <div class="figure-grid-item">
+      <img src="../images/sample 3_explosion of star.png" alt="Sample 3">
+      <div class="figure-caption"><strong>Sample 3:</strong> Southern Ring Nebula</div>
+    </div>
+  </div>
+
+  <h3 class="sub-heading">6.2 Technique 1 &amp; 2 Output Evidences (Google Gemini 1.5 Pro)</h3>
+  <div class="figure-grid">
+    <div class="figure-grid-item">
+      <img src="../ScreenShots/Technique 1/prompt 1 (initial) gemini.png" alt="T1 Initial">
+      <div class="figure-caption"><strong>Fig 1.1:</strong> Technique 1 Initial (Zero-Shot Missed Balcony Tree)</div>
+    </div>
+    <div class="figure-grid-item">
+      <img src="../ScreenShots/Technique 1/prompt 2 (improved) gemini.png" alt="T1 Improved">
+      <div class="figure-caption"><strong>Fig 1.2:</strong> Technique 1 Improved (Both Trees Fully Enumerated)</div>
+    </div>
+  </div>
+
+  <div class="figure-grid">
+    <div class="figure-grid-item">
+      <img src="../ScreenShots/Technique 2/prompt 1 (initial) gemini.png" alt="T2 Initial">
+      <div class="figure-caption"><strong>Fig 2.1:</strong> Technique 2 Initial (Vague Spatial Prose)</div>
+    </div>
+    <div class="figure-grid-item">
+      <img src="../ScreenShots/Technique 2/prompt 2 (improved) gemini .png" alt="T2 Improved">
+      <div class="figure-caption"><strong>Fig 2.2:</strong> Technique 2 Improved (0–1000 Normalized Coordinates)</div>
+    </div>
+  </div>
+
+  <h3 class="sub-heading">6.3 Technique 3 Output Evidences (Gemini vs. ChatGPT GPT-4o)</h3>
+  <div class="figure-grid">
+    <div class="figure-grid-item">
+      <img src="../ScreenShots/Technique 3/(initial) gemini output.png" alt="Gemini T3 Initial">
+      <div class="figure-caption"><strong>Fig 3.1:</strong> Gemini T3 Initial (Unparsed Text Inventory)</div>
+    </div>
+    <div class="figure-grid-item">
+      <img src="../ScreenShots/Technique 3/(improved) gemini output.png" alt="Gemini T3 Improved">
+      <div class="figure-caption"><strong>Fig 3.2:</strong> Gemini T3 Improved (Structured JSON Schema)</div>
+    </div>
+  </div>
+
+  <div class="figure-grid">
+    <div class="figure-grid-item">
+      <img src="../ScreenShots/Technique 3/(initial) chatgpt_output.png" alt="ChatGPT T3 Initial">
+      <div class="figure-caption"><strong>Fig 3.3:</strong> ChatGPT T3 Initial (Conversational Count)</div>
+    </div>
+    <div class="figure-grid-item" style="border: 2px solid var(--accent-red);">
+      <img src="../ScreenShots/Technique 3/(improved) chatgpt_outputs.png" alt="ChatGPT T3 Improved">
+      <div class="figure-caption" style="color: var(--accent-red);"><strong>Fig 3.4:</strong> ChatGPT T3 Improved (CAUGHT: 'White Sedan Taxi' Hallucination)</div>
+    </div>
+  </div>
+
+  <h3 class="sub-heading">6.4 Technique 4 Output Evidences (Gemini OCR Guardrails)</h3>
+  <div class="figure-grid">
+    <div class="figure-grid-item">
+      <img src="../ScreenShots/Technique 4/(initial) gemini_outputs.png" alt="Gemini T4 Initial">
+      <div class="figure-caption"><strong>Fig 4.1:</strong> Gemini T4 Initial (Unconstrained OCR Confabulation)</div>
+    </div>
+    <div class="figure-grid-item">
+      <img src="../ScreenShots/Technique 4/improved) gemini_output.png" alt="Gemini T4 Improved">
+      <div class="figure-caption"><strong>Fig 4.2:</strong> Gemini T4 Improved ([GARBLED/UNREADABLE] Token Suppressed Hallucination)</div>
+    </div>
+  </div>
+
+  <h3 class="sub-heading">6.5 Technique 5 &amp; 6 Output Evidences (Claude 3.5 Sonnet &amp; Perplexity AI)</h3>
+  <div class="figure-grid">
+    <div class="figure-grid-item">
+      <img src="../ScreenShots/Technique 5/(initial) claude output.png" alt="Claude T5 Initial">
+      <div class="figure-caption"><strong>Fig 5.1:</strong> Claude T5 Initial (Monolithic CoT Subject to Filename Bias)</div>
+    </div>
+    <div class="figure-grid-item">
+      <img src="../ScreenShots/Technique 5/(improved) claude output.png" alt="Claude T5 Improved">
+      <div class="figure-caption"><strong>Fig 5.2:</strong> Claude T5 Improved (Decomposed Optical vs. Astrophysical Entities)</div>
+    </div>
+  </div>
+
+  <div class="figure-grid" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="figure-grid-item">
+      <img src="../ScreenShots/Technique 6/6A — Turn 1.png" alt="T6 Turn 1">
+      <div class="figure-caption"><strong>Fig 6.1:</strong> T6 Turn 1 (Nebula Survey)</div>
+    </div>
+    <div class="figure-grid-item">
+      <img src="../ScreenShots/Technique 6/6B — Turn 2.png" alt="T6 Turn 2">
+      <div class="figure-caption"><strong>Fig 6.2:</strong> T6 Turn 2 (Binary Core Audit)</div>
+    </div>
+    <div class="figure-grid-item">
+      <img src="../ScreenShots/Technique 6/6C — External Verification.png" alt="T6 Verify">
+      <div class="figure-caption"><strong>Fig 6.3:</strong> T6 Verify (Perplexity RAG)</div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SECTION 7: OUTPUT VERIFICATION & OBSERVATIONS
+       ======================================================================== -->
+  <h2 id="sec7" class="section-heading">7. Output Verification &amp; Observations</h2>
+
+  <h3 class="sub-heading">7.1 Master Phase 3 Validation Matrix</h3>
+  <table class="academic-table">
+    <thead>
+      <tr>
+        <th>Technique &amp; Model</th>
+        <th>Sample Image</th>
+        <th>Initial vs. Improved Impact</th>
+        <th>Observed Accuracy &amp; Discrepancies</th>
+        <th>Verdict</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Technique 1</strong><br>Gemini 1.5 Pro</td>
+        <td>Sample 1: Escher Atrium</td>
+        <td>Initial missed upper-left balcony tree. Improved enumerated both trees.</td>
+        <td>Zero-shot hallucinated missing foliage. Explicit prompts restored structural accuracy.</td>
+        <td><span class="badge badge-pass">VERIFIED PASS</span></td>
+      </tr>
+      <tr>
+        <td><strong>Technique 2</strong><br>Gemini 1.5 Pro</td>
+        <td>Sample 1: Escher Atrium</td>
+        <td>Normalized coordinates mapped Tree 1 at (10%, 28%) and Tree 2 at (92%, 88%).</td>
+        <td>Successfully detected pitch-black synthetic frame glitch on lower-right margin.</td>
+        <td><span class="badge badge-pass">VERIFIED PASS</span></td>
+      </tr>
+      <tr>
+        <td><strong>Technique 3</strong><br>Gemini vs. GPT-4o</td>
+        <td>Sample 2: Times Square</td>
+        <td>Initial yielded unstructured text. Improved produced strict JSON schemas.</td>
+        <td><strong>ChatGPT hallucinated a 'White Sedan Taxi'</strong> due to wet asphalt specular glare.</td>
+        <td><span class="badge badge-flaw">FLAWED DETECTED</span></td>
+      </tr>
+      <tr>
+        <td><strong>Technique 4</strong><br>Gemini 1.5 Pro</td>
+        <td>Sample 2: Times Square</td>
+        <td>Initial autocompleted blurry letters. Improved emitted '[GARBLED/UNREADABLE]'.</td>
+        <td>Suppressed LLM hallucination of fictional Broadway musical titles above The Lion King.</td>
+        <td><span class="badge badge-guard">GUARDED PASS</span></td>
+      </tr>
+      <tr>
+        <td><strong>Technique 5</strong><br>Claude 3.5 Sonnet</td>
+        <td>Sample 3: NGC 3132 Nebula</td>
+        <td>Deconstructed optical diffraction artifacts vs. genuine gas rings.</td>
+        <td>Disproved supernova assumption. Identified 8 JWST spikes (6 mirror + 2 strut).</td>
+        <td><span class="badge badge-pass">VERIFIED PASS</span></td>
+      </tr>
+      <tr>
+        <td><strong>Technique 6</strong><br>Claude &amp; Perplexity</td>
+        <td>Sample 3: NGC 3132 Nebula</td>
+        <td>Audited central binary star and verified distance across space agencies.</td>
+        <td>Reconciled NASA ~2,000 ly vs. ESA ~2,500 ly catalog discrepancy via Gaia EDR3.</td>
+        <td><span class="badge badge-pass">VERIFIED PASS</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub-heading">7.2 Spotlight Case Studies: 4 Concrete Errors Caught</h3>
+
+  <div class="callout-box danger">
+    <div class="callout-title">SPOTLIGHT 1 // CHATGPT'S "WHITE SEDAN TAXI" SPECULAR REFLECTION HALLUCINATION</div>
+    <p>
+      In Technique 3 (Times Square), OpenAI's GPT-4o was tasked with classifying foreground vehicles. The model explicitly stated that a <em>"white sedan taxi"</em> was present in the lower-right foreground. High-resolution pixel inspection of <code>sample 2_times square.jpg</code> confirms that the vehicle is a standard NYC yellow cab; intense specular reflections from overhead LED billboards onto the rain-slicked asphalt overwhelmed the Vision Transformer's hue classification tokens.
+    </p>
+  </div>
+
+  <div class="callout-box success">
+    <div class="callout-title">SPOTLIGHT 2 // GEMINI'S SUB-PIXEL COORDINATE PRECISION &amp; GENERATIVE FRAME DEFECT</div>
+    <p>
+      In Technique 2 (Escher Atrium), unconstrained prompting failed to locate the camouflaged olive tree on the upper-left balcony. Applying normalized $[0, 1000]$ integer coordinate prompting forced Gemini 1.5 Pro to localize Tree 1 at <code>[ymin: 240, xmin: 65, ymax: 320, xmax: 135]</code> and Tree 2 at <code>[ymin: 840, xmin: 880, ymax: 920, xmax: 960]</code>. Crucially, the model successfully audited the lower-right corner, catching a pitch-black synthetic frame boundary defect introduced during AI image generation.
+    </p>
+  </div>
+
+  <div class="callout-box">
+    <div class="callout-title">SPOTLIGHT 3 // BROADWAY MARQUEE [GARBLED/UNREADABLE] OCR GUARDRAIL</div>
+    <p>
+      In Technique 4, unconstrained OCR prompting caused Gemini to hallucinate nonexistent Broadway show titles on rain-blurred signage above <em>"The Lion King"</em> marquee. By injecting a negative constraint enforcing the token <code>"[GARBLED/UNREADABLE]"</code> whenever optical clarity fell below threshold, generative autocomplete was completely suppressed, establishing an airtight OCR pipeline.
+    </p>
+  </div>
+
+  <div class="callout-box">
+    <div class="callout-title">SPOTLIGHT 4 // SOUTHERN RING NEBULA FILENAME BIAS &amp; DUAL-AGENCY DISTANCE CONFLICT</div>
+    <p>
+      In Technique 5 &amp; 6, the test file name <code>sample 3_explosion of star.png</code> biased naive models into diagnosing a cataclysmic supernova. Chain-of-Thought decomposition disproved this, confirming NGC 3132 is an expanding planetary nebula driven by a faint central white dwarf rather than the bright companion star. Furthermore, Perplexity AI reconciled a documented discrepancy between NASA press releases (~2,000 light-years) and ESA archives (~2,500 light-years) by citing Gaia EDR3 trigonometric parallax measurements ($\varpi = 1.34 \pm 0.08\text{ mas}$).
+    </p>
+  </div>
+
+  <!-- ========================================================================
+       SECTION 8: SOURCE FILES APPENDIX
+       ======================================================================== -->
+  <h2 id="sec8" class="section-heading">8. Source Files Appendix</h2>
+
+  <h3 class="sub-heading">8.1 Directory Manifest &amp; Key Files</h3>
+  <pre><code>Tejas_Namde_AI_Image_Analysis/
+├── showcase.html                                         # Primary Visual Studio Showcase (Nike Red &amp; Cyan Theme)
+├── analyzer.html                                         # Interactive Multimodal AI Analysis &amp; PDF Dossier Studio
+├── README.md                                             # Project Overview &amp; Evaluation Launch Documentation
+├── css/
+│   └── showcase.css                                      # Pure CSS3 Modular Styling for Portfolio Showcase
+├── docs/
+│   ├── ITM_Mini_Project_Guidelines_Generative_AI.pdf     # Official ITM Skills University Guidelines &amp; Rubric
+│   └── phase3_validation.md                              # Phase 3 Ground-Truth Validation &amp; Hallucination Audit Matrix
+├── images/
+│   ├── sample 1_Escher.jpg                              # Benchmark 1: Relativity (M.C. Escher)
+│   ├── sample 2_times square.jpg                        # Benchmark 2: Times Square Rain Scene
+│   ├── sample 3_explosion of star.png                   # Benchmark 3: Southern Ring Nebula NGC 3132
+│   └── sample_sneaker_demo.png                          # Benchmark 4: Air Jordan 1 Sneaker Deconstruction
+├── reports/
+│   ├── Tejas_Namde_150096726136_AI_Image_Analysis_Report.html # Formal Print-Ready University Submission Report
+│   └── Tejas_Namde_150096726136_AI_Image_Analysis_Report.md   # Academic Submission Markdown Report
+└── ScreenShots/
+    ├── Technique 1/ (2 PNG files)                       # Zero-Shot vs. Constrained Gemini Proofs
+    ├── Technique 2/ (2 PNG files)                       # Sub-Pixel Coordinates &amp; Boundary Proofs
+    ├── Technique 3/ (4 PNG files)                       # Gemini vs. GPT-4o ('White Sedan' Defect)
+    ├── Technique 4/ (2 PNG files)                       # OCR Extraction &amp; Guardrail Proofs
+    ├── Technique 5/ (2 PNG files)                       # Claude 3.5 Sonnet Decomposition Proofs
+    └── Technique 6/ (3 PNG files)                       # Multi-Turn Grounding &amp; Perplexity RAG</code></pre>
+
+  <h3 class="sub-heading">8.2 Local Execution Guide</h3>
+  <p>To inspect and verify all deliverables locally on any standard web browser:</p>
+  <pre><code># Launch the Visual Studio Showcase (Nike Red &amp; White Aesthetic):
+open showcase.html
+
+# Launch the Interactive AI Image Analysis Tool (Upload &amp; PDF Export):
+open analyzer.html
+
+# Open this Formal University Report:
+open reports/Tejas_Namde_150096726136_AI_Image_Analysis_Report.html</code></pre>
+
+  <!-- Sign-off Block -->
+  <div style="margin-top: 40px; padding-top: 20px; border-top: 2px solid var(--primary); display: flex; justify-content: space-between; font-family: var(--font-sans); font-size: 9.5pt;">
+    <div>
+      <p style="margin: 0;"><strong>Candidate Declaration:</strong></p>
+      <p style="margin: 4px 0 0; color: var(--text-secondary);">
+        I hereby declare that this mini-project report and its accompanying web implementations are my original work conducted under the academic guidance of Prof. Poonam Suresh Khanvilkar.
+      </p>
+      <p style="margin-top: 20px;"><strong>Tejas Anil Namde</strong><br>Roll No: 150096726136 &bull; B.Tech CSE (2026–2030)</p>
+    </div>
+    <div style="text-align: right; min-width: 220px;">
+      <p style="margin: 0;"><strong>Faculty Endorsement:</strong></p>
+      <p style="margin-top: 40px; border-top: 1px solid #000; display: inline-block; padding-top: 4px;">
+        <strong>Prof. Poonam Suresh Khanvilkar</strong><br>Assistant Professor, Computer Science
+      </p>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

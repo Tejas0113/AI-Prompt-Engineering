@@ -1,0 +1,30 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment variables & API secrets (never commit keys)
+.env
+.env.*
+*.key
+*.pem
+*secret*
+config.local.js
+secrets.json
+
+# Python / Build artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Node / Logs / Temp
+node_modules/
+*.log
+tmp/
+temp/
+.taste-skill/

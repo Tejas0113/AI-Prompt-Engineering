@@ -1,0 +1,2852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Image Analysis Project — Tejas Anil Namde (150096726136)</title>
+  <meta name="description" content="5-minute Viva Presentation for AI Image Analysis Project by Tejas Anil Namde (Roll No 150096726136).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================================
+       DESIGN SYSTEM — SOFT STRUCTURALISM + DOUBLE-BEZEL PRECISION
+       ========================================================================= */
+    :root {
+      --bg-canvas: #f4f5f7;
+      --bg-card: #ffffff;
+      --bg-shell: rgba(11, 13, 18, 0.035);
+      --bg-muted: #f8fafc;
+
+      --ink-primary: #090b0e;
+      --ink-secondary: #475569;
+      --ink-tertiary: #64748b;
+
+      --line-hairline: rgba(15, 23, 42, 0.08);
+      --line-strong: rgba(15, 23, 42, 0.14);
+
+      --signal-red: #dc2626;
+      --signal-red-soft: #fef2f2;
+      --signal-red-border: rgba(220, 38, 38, 0.22);
+
+      --verified-green: #059669;
+      --verified-green-soft: #ecfdf5;
+      --verified-green-border: rgba(5, 150, 105, 0.24);
+
+      --tech-blue: #2563eb;
+      --tech-blue-soft: #eff6ff;
+      --tech-blue-border: rgba(37, 99, 235, 0.22);
+
+      --amber-warn: #d97706;
+      --amber-soft: #fffbeb;
+
+      --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+
+      --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+      --radius-shell: 24px;
+      --radius-core: 18px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(220, 38, 38, 0.045), transparent 42%),
+        radial-gradient(circle at 85% 82%, rgba(37, 99, 235, 0.045), transparent 44%),
+        radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Progress hairline */
+    .top-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 16.666%;
+      background: linear-gradient(90deg, var(--signal-red), var(--tech-blue));
+      z-index: 950;
+      transition: width 0.55s var(--ease-spring);
+    }
+
+    /* =========================================================================
+       FLUID ISLAND TOP & BOTTOM NAVIGATION
+       ========================================================================= */
+    .island-top {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--line-hairline);
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      max-width: calc(100vw - 32px);
+    }
+
+    .island-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.84rem;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--signal-red);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16);
+      flex-shrink: 0;
+    }
+
+    .island-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--line-hairline);
+      flex-shrink: 0;
+    }
+
+    .island-meta {
+      font-size: 0.76rem;
+      color: var(--ink-tertiary);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .island-meta strong {
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    .island-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.35s var(--ease-spring), color 0.35s var(--ease-spring), transform 0.25s var(--ease-spring), border-color 0.35s var(--ease-spring);
+    }
+
+    .pill-btn:hover {
+      background: rgba(15, 23, 42, 0.05);
+      color: var(--ink-primary);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .pill-btn.active-toggle {
+      background: var(--ink-primary);
+      color: #ffffff;
+    }
+
+    /* Button-in-Button CTA */
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 5px 5px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(9, 11, 14, 0.9);
+      background: var(--ink-primary);
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.45s var(--ease-spring), background 0.35s var(--ease-spring), box-shadow 0.45s var(--ease-spring);
+    }
+
+    .cta-pill:hover {
+      background: #171b22;
+      box-shadow: 0 10px 24px -8px rgba(9, 11, 14, 0.38);
+    }
+
+    .cta-pill:active {
+      transform: scale(0.97);
+    }
+
+    .cta-pill.red-cta {
+      background: var(--signal-red);
+      border-color: var(--signal-red);
+    }
+
+    .cta-pill.red-cta:hover {
+      background: #b91c1c;
+      box-shadow: 0 10px 24px -8px rgba(220, 38, 38, 0.42);
+    }
+
+    .cta-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.45s var(--ease-spring), background 0.35s var(--ease-spring);
+    }
+
+    .cta-pill:hover .cta-circle {
+      transform: translate(1.5px, -1.5px) scale(1.06);
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Bottom Floating Island */
+    .island-bottom {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 6px 8px 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--line-hairline);
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .slide-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-btn {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(15, 23, 42, 0.16);
+      cursor: pointer;
+      transition: width 0.45s var(--ease-spring), background 0.35s var(--ease-spring);
+    }
+
+    .dot-btn.active {
+      width: 26px;
+      background: var(--signal-red);
+    }
+
+    .slide-label-chip {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .nav-arrows {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-circle-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--line-hairline);
+      background: #ffffff;
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease-spring), background 0.3s var(--ease-spring), border-color 0.3s var(--ease-spring), opacity 0.25s;
+    }
+
+    .icon-circle-btn:hover:not(:disabled) {
+      background: var(--ink-primary);
+      color: #ffffff;
+      border-color: var(--ink-primary);
+    }
+
+    .icon-circle-btn:active:not(:disabled) {
+      transform: scale(0.94);
+    }
+
+    .icon-circle-btn:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+    }
+
+    /* =========================================================================
+       16:9 STAGE & SLIDE TRANSITIONS
+       ========================================================================= */
+    .stage-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      padding: 66px 24px 66px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .deck-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: min(1360px, calc((100dvh - 132px) * 16 / 9));
+      max-height: calc(min(1360px, 100vw - 48px) * 9 / 16);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px) scale(0.988);
+      transition: opacity 0.6s var(--ease-spring), transform 0.6s var(--ease-spring);
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Staggered inner elements on active slide */
+    .slide .stagger-in {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s var(--ease-spring), transform 0.7s var(--ease-spring);
+    }
+
+    .slide.active .stagger-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide.active .stagger-in:nth-child(1) { transition-delay: 0.04s; }
+    .slide.active .stagger-in:nth-child(2) { transition-delay: 0.11s; }
+    .slide.active .stagger-in:nth-child(3) { transition-delay: 0.18s; }
+    .slide.active .stagger-in:nth-child(4) { transition-delay: 0.25s; }
+
+    /* =========================================================================
+       DOUBLE-BEZEL ARCHITECTURE & SHARED TYPOGRAPHY
+       ========================================================================= */
+    .bezel-shell {
+      padding: 6px;
+      border-radius: var(--radius-shell);
+      background: var(--bg-shell);
+      border: 1px solid var(--line-hairline);
+    }
+
+    .bezel-core {
+      background: var(--bg-card);
+      border-radius: var(--radius-core);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        0 12px 32px -14px rgba(15, 23, 42, 0.09);
+      height: 100%;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      background: #ffffff;
+      border: 1px solid var(--line-hairline);
+      color: var(--ink-secondary);
+      width: fit-content;
+    }
+
+    .eyebrow.red {
+      background: var(--signal-red-soft);
+      border-color: var(--signal-red-border);
+      color: var(--signal-red);
+    }
+
+    .eyebrow.green {
+      background: var(--verified-green-soft);
+      border-color: var(--verified-green-border);
+      color: var(--verified-green);
+    }
+
+    .eyebrow.blue {
+      background: var(--tech-blue-soft);
+      border-color: var(--tech-blue-border);
+      color: var(--tech-blue);
+    }
+
+    .slide-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    .slide-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 2.9vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      color: var(--ink-primary);
+      margin-top: 6px;
+    }
+
+    .slide-h2 .accent-red { color: var(--signal-red); }
+    .slide-h2 .accent-blue { color: var(--tech-blue); }
+    .slide-h2 .accent-green { color: var(--verified-green); }
+
+    .time-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--line-hairline);
+      color: var(--ink-tertiary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       SLIDE 1: EDITORIAL SPLIT HERO
+       ========================================================================= */
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 28px;
+      height: 100%;
+      align-items: center;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.4vw, 3.9rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      color: var(--ink-primary);
+    }
+
+    .hero-h1 span {
+      color: var(--signal-red);
+      display: block;
+    }
+
+    .hero-lead {
+      font-size: clamp(0.95rem, 1.25vw, 1.12rem);
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      max-width: 56ch;
+    }
+
+    .question-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .q-card-core {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .q-index {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--signal-red);
+      letter-spacing: 0.08em;
+    }
+
+    .q-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.38;
+    }
+
+    .candidate-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--line-hairline);
+      width: fit-content;
+    }
+
+    .candidate-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink-primary);
+    }
+
+    .candidate-roll {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--signal-red);
+      background: var(--signal-red-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .candidate-uni {
+      font-size: 0.78rem;
+      color: var(--ink-tertiary);
+      font-weight: 500;
+    }
+
+    /* Right Z-Axis Cascade */
+    .cascade-stage {
+      position: relative;
+      height: 100%;
+      max-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cascade-card {
+      position: absolute;
+      width: 72%;
+      transition: transform 0.65s var(--ease-spring), box-shadow 0.55s var(--ease-spring);
+    }
+
+    .cascade-card.c-back-top {
+      top: 4%;
+      right: 2%;
+      transform: rotate(3.2deg);
+      z-index: 1;
+    }
+
+    .cascade-card.c-back-bot {
+      bottom: 4%;
+      left: 2%;
+      transform: rotate(-2.8deg);
+      z-index: 2;
+    }
+
+    .cascade-card.c-front {
+      width: 78%;
+      z-index: 3;
+      transform: rotate(-0.8deg);
+    }
+
+    .cascade-stage:hover .c-back-top { transform: rotate(5deg) translate(8px, -6px); }
+    .cascade-stage:hover .c-back-bot { transform: rotate(-4.5deg) translate(-8px, 6px); }
+    .cascade-stage:hover .c-front { transform: rotate(0deg) scale(1.015); }
+
+    .cascade-img-box {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0d1016;
+    }
+
+    .cascade-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cascade-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px 4px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .cascade-tag {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--signal-red);
+      text-transform: uppercase;
+    }
+
+    /* =========================================================================
+       SLIDE 2: WHAT I DID — BENTO METHODOLOGY
+       ========================================================================= */
+    .bento-s2 {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 14px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .kpi-row-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .kpi-core {
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .kpi-num {
+      font-family: var(--font-display);
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--ink-primary);
+    }
+
+    .kpi-num.red { color: var(--signal-red); }
+    .kpi-num.blue { color: var(--tech-blue); }
+    .kpi-num.green { color: var(--verified-green); }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.25;
+    }
+
+    .kpi-sub {
+      font-size: 0.72rem;
+      color: var(--ink-tertiary);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .s2-lower {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .s2-panel {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .panel-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .technique-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      flex: 1;
+    }
+
+    .tech-chip {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-muted);
+      border: 1px solid var(--line-hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      transition: transform 0.35s var(--ease-spring), border-color 0.35s var(--ease-spring), background 0.35s var(--ease-spring);
+    }
+
+    .tech-chip:hover {
+      background: #ffffff;
+      border-color: var(--line-strong);
+      transform: translateY(-2px);
+    }
+
+    .tech-chip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .tech-idx {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--tech-blue);
+    }
+
+    .tech-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .tech-desc {
+      font-size: 0.71rem;
+      color: var(--ink-secondary);
+      line-height: 1.3;
+    }
+
+    .images-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      flex: 1;
+    }
+
+    .img-bench-card {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line-hairline);
+      background: var(--bg-muted);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .img-bench-thumb {
+      flex: 1;
+      min-height: 110px;
+      position: relative;
+      overflow: hidden;
+      background: #0b0d12;
+    }
+
+    .img-bench-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s var(--ease-spring);
+    }
+
+    .img-bench-card:hover .img-bench-thumb img {
+      transform: scale(1.04);
+    }
+
+    .img-bench-meta {
+      padding: 8px 10px;
+      background: #ffffff;
+    }
+
+    .img-bench-meta strong {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--ink-primary);
+    }
+
+    .img-bench-meta span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--ink-tertiary);
+    }
+
+    .tools-ribbon {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line-hairline);
+      flex-wrap: wrap;
+    }
+
+    .tool-tag-list {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tool-tag {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--bg-muted);
+      border: 1px solid var(--line-hairline);
+      color: var(--ink-primary);
+    }
+
+    /* =========================================================================
+       SLIDE 3: 3 FAILURES & FIXES (VISUAL AUDIT CARDS)
+       ========================================================================= */
+    .s3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .obs-core {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .obs-visual {
+      position: relative;
+      height: 174px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #090b0e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .obs-frame {
+      position: relative;
+      height: 100%;
+      max-width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .obs-frame img {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .obs-svg-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .obs-model-pill {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(9, 11, 14, 0.82);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .obs-title {
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .diff-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .diff-box {
+      padding: 9px 11px;
+      border-radius: 11px;
+      font-size: 0.76rem;
+      line-height: 1.4;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .diff-box.fail {
+      background: var(--signal-red-soft);
+      border: 1px solid var(--signal-red-border);
+      color: #7f1d1d;
+    }
+
+    .diff-box.fix {
+      background: var(--verified-green-soft);
+      border: 1px solid var(--verified-green-border);
+      color: #064e3b;
+    }
+
+    .diff-label {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .diff-box.fail .diff-label { color: var(--signal-red); }
+    .diff-box.fix .diff-label { color: var(--verified-green); }
+
+    .s3-takeaway-bar {
+      margin-top: 10px;
+      padding: 9px 16px;
+      border-radius: 14px;
+      background: var(--ink-primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .s3-takeaway-bar strong {
+      color: #f87171;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-right: 8px;
+    }
+
+    /* =========================================================================
+       SLIDE 4: WHAT I BUILT — PRODUCT UI + LIVE DEMO PREVIEW
+       ========================================================================= */
+    .s4-split {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 18px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .s4-arch {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .flow-step {
+      padding: 12px 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--ink-primary);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-badge.red { background: var(--signal-red); }
+    .step-badge.green { background: var(--verified-green); }
+    .step-badge.blue { background: var(--tech-blue); }
+
+    .flow-step h4 {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 2px;
+    }
+
+    .flow-step p {
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    .builtin-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .builtin-chip {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--tech-blue-soft);
+      color: var(--tech-blue);
+      border: 1px solid var(--tech-blue-border);
+    }
+
+    /* Interactive App Frame */
+    .app-frame-core {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .app-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line-hairline);
+      flex-wrap: wrap;
+    }
+
+    .chrome-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chrome-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.14);
+    }
+
+    .chrome-dots span:first-child { background: #ef4444; }
+    .chrome-dots span:nth-child(2) { background: #f59e0b; }
+    .chrome-dots span:nth-child(3) { background: #10b981; }
+
+    .preset-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--bg-muted);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--line-hairline);
+    }
+
+    .preset-tab {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background 0.25s var(--ease-spring), color 0.25s var(--ease-spring);
+    }
+
+    .preset-tab.active {
+      background: #ffffff;
+      color: var(--ink-primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .app-preview-body {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 12px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .app-canvas-wrap {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #090b0e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      padding: 10px;
+    }
+
+    .app-canvas-inner {
+      position: relative;
+      display: inline-flex;
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    .app-canvas-inner img {
+      max-width: 100%;
+      max-height: 290px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .box-toggle-btn {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(9, 11, 14, 0.8);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .app-output-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .sec-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--bg-muted);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--line-hairline);
+    }
+
+    .sec-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.25s var(--ease-spring);
+    }
+
+    .sec-btn.active {
+      background: var(--ink-primary);
+      color: #ffffff;
+    }
+
+    .output-scroll-card {
+      flex: 1;
+      border-radius: 12px;
+      background: var(--bg-muted);
+      border: 1px solid var(--line-hairline);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .swatch-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--line-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .swatch-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+    }
+
+    .mod-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .mod-mini-item {
+      background: #ffffff;
+      border: 1px solid var(--line-hairline);
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+
+    .mod-mini-item span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: var(--ink-tertiary);
+      text-transform: uppercase;
+    }
+
+    .mod-mini-item strong {
+      display: block;
+      font-size: 0.71rem;
+      color: var(--ink-primary);
+      margin-top: 1px;
+    }
+
+    /* =========================================================================
+       SLIDE 5: COMPARISON MATRIX
+       ========================================================================= */
+    .matrix-core {
+      padding: 6px;
+      overflow: hidden;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cmp-table {
+      width: 100%;
+      height: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.86rem;
+    }
+
+    .cmp-table th {
+      text-align: left;
+      padding: 13px 18px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-tertiary);
+      border-bottom: 1px solid var(--line-hairline);
+      background: var(--bg-muted);
+    }
+
+    .cmp-table th:first-child { border-top-left-radius: 14px; width: 25%; }
+    .cmp-table th:nth-child(2) { width: 37.5%; }
+    .cmp-table th:last-child {
+      border-top-right-radius: 14px;
+      width: 37.5%;
+      background: #090b0e;
+      color: #ffffff;
+    }
+
+    .cmp-table td {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--line-hairline);
+      vertical-align: middle;
+    }
+
+    .cmp-table tr:last-child td { border-bottom: none; }
+
+    .cmp-table td:first-child {
+      font-weight: 700;
+      color: var(--ink-primary);
+      background: #ffffff;
+    }
+
+    .cmp-table td:nth-child(2) {
+      color: var(--ink-secondary);
+      background: #ffffff;
+    }
+
+    .cmp-table td:last-child {
+      background: var(--verified-green-soft);
+      color: #064e3b;
+      font-weight: 700;
+      border-left: 2px solid var(--verified-green-border);
+    }
+
+    .cmp-table tbody tr:hover td:first-child,
+    .cmp-table tbody tr:hover td:nth-child(2) {
+      background: #f8fafc;
+    }
+
+    .cell-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .mark-x {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--signal-red-soft);
+      color: var(--signal-red);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mark-ok {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--verified-green);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .s5-callout {
+      margin-top: 12px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid var(--line-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+    }
+
+    .s5-callout strong {
+      color: var(--ink-primary);
+    }
+
+    /* =========================================================================
+       SLIDE 6: CONCLUSION & ACTIONS
+       ========================================================================= */
+    .s6-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .s6-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+
+    .s6-card-core {
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 16px;
+    }
+
+    .s6-card-core .eyebrow {
+      margin-top: auto;
+    }
+
+    .s6-num {
+      font-family: var(--font-display);
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--signal-red);
+    }
+
+    .s6-num.blue { color: var(--tech-blue); }
+    .s6-num.green { color: var(--verified-green); }
+
+    .s6-card-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .s6-card-body {
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    .s6-footer-core {
+      padding: 20px 26px;
+      background: #090b0e;
+      color: #ffffff;
+      border-radius: var(--radius-core);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .s6-thanks h3 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+
+    .s6-thanks p {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .s6-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cta-light {
+      background: #ffffff;
+      color: var(--ink-primary);
+      border-color: #ffffff;
+    }
+
+    .cta-light:hover {
+      background: #f1f5f9;
+      box-shadow: 0 10px 24px -8px rgba(255, 255, 255, 0.3);
+    }
+
+    .cta-light .cta-circle {
+      background: rgba(9, 11, 14, 0.08);
+    }
+
+    /* =========================================================================
+       DRAWERS & MODALS (SCRIPT TELEPROMPTER, OVERVIEW, 18 PROOFS)
+       ========================================================================= */
+    .script-drawer {
+      position: fixed;
+      right: 20px;
+      bottom: 66px;
+      width: min(440px, calc(100vw - 40px));
+      z-index: 940;
+      transform: translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.45s var(--ease-spring), opacity 0.45s var(--ease-spring);
+    }
+
+    .script-drawer.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .script-core {
+      padding: 16px 18px;
+      background: rgba(9, 11, 14, 0.94);
+      color: #ffffff;
+      border-radius: var(--radius-core);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    .script-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timer-readout {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.14);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .mini-dark-btn {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .mini-dark-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .script-body {
+      font-size: 0.86rem;
+      line-height: 1.58;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .script-cue {
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #fca5a5;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 980;
+      background: rgba(9, 11, 14, 0.68);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 1020px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      padding: 24px;
+      background: #ffffff;
+      border-radius: 22px;
+      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line-hairline);
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .ov-tile {
+      padding: 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line-hairline);
+      background: var(--bg-muted);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.3s var(--ease-spring), border-color 0.3s var(--ease-spring), background 0.3s var(--ease-spring);
+    }
+
+    .ov-tile:hover, .ov-tile.active {
+      border-color: var(--signal-red);
+      background: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .proof-item {
+      border: 1px solid var(--line-hairline);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-muted);
+    }
+
+    .proof-item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+      background: #090b0e;
+    }
+
+    .proof-caption {
+      padding: 8px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      background: #ffffff;
+    }
+
+    .proof-caption span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--ink-tertiary);
+      margin-bottom: 2px;
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================= */
+    @media (max-width: 1024px) {
+      .island-meta, .island-divider.hide-md { display: none; }
+      .stage-viewport { padding: 64px 16px 64px; }
+      .deck-stage { max-width: 100%; max-height: 100%; }
+      .slide { overflow-y: auto; padding-right: 4px; }
+    }
+
+    @media (max-width: 768px) {
+      .hero-split, .s2-lower, .s3-grid, .s4-split, .s6-trio,
+      .overview-grid, .proof-grid, .app-preview-body {
+        grid-template-columns: 1fr;
+      }
+      .kpi-row-4 { grid-template-columns: repeat(2, 1fr); }
+      .cascade-stage { min-height: 260px; }
+      .question-pair { grid-template-columns: 1fr; }
+      .island-top { width: calc(100vw - 24px); justify-content: space-between; }
+    }
+
+    /* =========================================================================
+       PRINT / PDF EXPORT
+       ========================================================================= */
+    @media print {
+      @page { size: landscape; margin: 0.4in; }
+      html, body { overflow: visible; height: auto; background: #ffffff; }
+      .top-progress, .island-top, .island-bottom, .script-drawer, .modal-backdrop { display: none !important; }
+      .stage-viewport { padding: 0; height: auto; display: block; }
+      .deck-stage { max-width: none; max-height: none; }
+      .slide {
+        position: relative !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        transform: none !important;
+        height: 92vh;
+        page-break-after: always;
+        margin-bottom: 20px;
+      }
+      .slide .stagger-in { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-progress" id="topProgress"></div>
+
+  <!-- Top Floating Island Navigation -->
+  <header class="island-top" aria-label="Presentation controls">
+    <div class="island-brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>AI Image Analysis</span>
+    </div>
+    <div class="island-divider hide-md"></div>
+    <div class="island-meta">
+      <strong>Tejas Anil Namde</strong> &middot; 150096726136
+    </div>
+    <div class="island-divider"></div>
+    <div class="island-actions">
+      <button class="pill-btn" id="btnScript" onclick="toggleScript()" title="Toggle Viva Script & Timer (N)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span>Script (5:00)</span>
+      </button>
+      <button class="pill-btn" onclick="toggleProofs()" title="Inspect 18 Test Proofs">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>18 Proofs</span>
+      </button>
+      <button class="pill-btn" onclick="toggleOverview()" title="All Slides (O)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Grid</span>
+      </button>
+      <button class="pill-btn" onclick="window.print()" title="Print or Save Presentation as PDF">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+        <span>Save PDF</span>
+      </button>
+      <button class="pill-btn" onclick="toggleFullscreen()" title="Fullscreen (F)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+      </button>
+      <a href="analyzer.html" target="_blank" class="cta-pill red-cta" title="Open Live Vision Agent">
+        <span>Live Tool</span>
+        <span class="cta-circle" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main 16:9 Stage -->
+  <main class="stage-viewport">
+    <div class="deck-stage" id="deckStage">
+
+      <!-- ===================================================================
+           SLIDE 1: TITLE AND PROBLEM (40 SEC)
+           =================================================================== -->
+      <section class="slide active" id="slide-1" aria-label="Slide 1: Title and Problem">
+        <div class="hero-split">
+          <div class="hero-left">
+            <div class="eyebrow red stagger-in">
+              <span>Slide 01 / 06</span>
+              <span>&middot;</span>
+              <span>40 sec</span>
+              <span>&middot;</span>
+              <span>B.Tech Mini Project</span>
+            </div>
+
+            <div class="stagger-in">
+              <p style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--ink-tertiary); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px;">
+                AI Image Analysis Project
+              </p>
+              <h1 class="hero-h1">
+                Why do AI tools
+                <span>misread images?</span>
+              </h1>
+            </div>
+
+            <p class="hero-lead stagger-in">
+              Vision AI can describe images, yet it routinely hallucinates objects, colors, and text depending on how you prompt it.
+            </p>
+
+            <div class="question-pair stagger-in">
+              <div class="bezel-shell">
+                <div class="bezel-core q-card-core">
+                  <span class="q-index">QUESTION 01</span>
+                  <span class="q-text">How do we get consistently accurate answers from AI?</span>
+                </div>
+              </div>
+              <div class="bezel-shell">
+                <div class="bezel-core q-card-core">
+                  <span class="q-index">QUESTION 02</span>
+                  <span class="q-text">Can we build a tool that does it automatically?</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="candidate-strip stagger-in">
+              <span class="candidate-name">Tejas Anil Namde</span>
+              <span class="candidate-roll">Roll No 150096726136</span>
+              <span class="candidate-uni">ITM Skills University &middot; Guide: Prof. Poonam Suresh Khanvilkar</span>
+            </div>
+          </div>
+
+          <!-- Right Visual: Z-Axis Cascade of the 3 Difficult Benchmark Images -->
+          <div class="cascade-stage stagger-in">
+            <div class="bezel-shell cascade-card c-back-top">
+              <div class="bezel-core" style="padding: 8px;">
+                <div class="cascade-img-box">
+                  <img src="images/sample 3_explosion of star.png" alt="Southern Ring Nebula">
+                </div>
+                <div class="cascade-bar">
+                  <span>Southern Ring Nebula</span>
+                  <span class="cascade-tag">Filename Bias</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bezel-shell cascade-card c-back-bot">
+              <div class="bezel-core" style="padding: 8px;">
+                <div class="cascade-img-box">
+                  <img src="images/sample 2_times square.jpg" alt="Rainy Times Square">
+                </div>
+                <div class="cascade-bar">
+                  <span>Rainy Times Square</span>
+                  <span class="cascade-tag">Glare &amp; OCR</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bezel-shell cascade-card c-front">
+              <div class="bezel-core" style="padding: 9px;">
+                <div class="cascade-img-box">
+                  <img src="images/sample 1_Escher.jpg" alt="M.C. Escher Relativity">
+                  <svg class="obs-svg-overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+                    <rect x="25" y="195" width="145" height="165" fill="rgba(220,38,38,0.14)" stroke="#ef4444" stroke-width="6" stroke-dasharray="18 10" rx="14"/>
+                    <rect x="340" y="340" width="320" height="320" fill="none" stroke="#38bdf8" stroke-width="5" rx="12"/>
+                  </svg>
+                </div>
+                <div class="cascade-bar">
+                  <span>Escher &ldquo;Relativity&rdquo;</span>
+                  <span class="cascade-tag">3 Gravity Planes</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 2: WHAT I DID (50 SEC)
+           =================================================================== -->
+      <section class="slide" id="slide-2" aria-label="Slide 2: What I Did">
+        <div class="slide-head stagger-in">
+          <div>
+            <div class="eyebrow blue">What I Did &middot; Experiment Scope</div>
+            <h2 class="slide-h2">4 AI Tools. 3 Hard Images. <span class="accent-blue">6 Techniques.</span></h2>
+          </div>
+          <span class="time-badge">Slide 02 &middot; 50 sec</span>
+        </div>
+
+        <div class="bento-s2">
+          <!-- Top 4 KPIs -->
+          <div class="kpi-row-4 stagger-in">
+            <div class="bezel-shell">
+              <div class="bezel-core kpi-core">
+                <div class="kpi-num red">04</div>
+                <div>
+                  <div class="kpi-label">AI Tools Tested</div>
+                  <div class="kpi-sub">Gemini, ChatGPT, Claude, Perplexity</div>
+                </div>
+              </div>
+            </div>
+            <div class="bezel-shell">
+              <div class="bezel-core kpi-core">
+                <div class="kpi-num">03</div>
+                <div>
+                  <div class="kpi-label">Difficult Images</div>
+                  <div class="kpi-sub">Escher, Times Square, Nebula</div>
+                </div>
+              </div>
+            </div>
+            <div class="bezel-shell">
+              <div class="bezel-core kpi-core">
+                <div class="kpi-num blue">06</div>
+                <div>
+                  <div class="kpi-label">Prompt Techniques</div>
+                  <div class="kpi-sub">Initial vs. improved prompts</div>
+                </div>
+              </div>
+            </div>
+            <div class="bezel-shell">
+              <div class="bezel-core kpi-core">
+                <div class="kpi-num green">18</div>
+                <div>
+                  <div class="kpi-label">Screenshots as Proof</div>
+                  <div class="kpi-sub">15 raw outputs + 3 test inputs</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lower Split -->
+          <div class="s2-lower stagger-in">
+            <!-- Left: 6 Prompting Techniques -->
+            <div class="bezel-shell">
+              <div class="bezel-core s2-panel">
+                <div class="panel-title-row">
+                  <span class="panel-title">6 Prompt Engineering Techniques Applied</span>
+                  <span class="eyebrow" style="font-size: 0.62rem;">Initial &rarr; Improved</span>
+                </div>
+
+                <div class="technique-grid">
+                  <div class="tech-chip">
+                    <div class="tech-chip-head"><span class="tech-name">1. Zero-Shot vs Explicit</span><span class="tech-idx">T1</span></div>
+                    <span class="tech-desc">Replaced open-ended asking with structured spatial checklists.</span>
+                  </div>
+                  <div class="tech-chip">
+                    <div class="tech-chip-head"><span class="tech-name">2. Coordinate Prompting</span><span class="tech-idx">T2</span></div>
+                    <span class="tech-desc">Enforced 0&ndash;1000 bounding boxes to ground every object.</span>
+                  </div>
+                  <div class="tech-chip">
+                    <div class="tech-chip-head"><span class="tech-name">3. JSON Output Schema</span><span class="tech-idx">T3</span></div>
+                    <span class="tech-desc">Locked vehicle color, count, and fields into strict JSON.</span>
+                  </div>
+                  <div class="tech-chip">
+                    <div class="tech-chip-head"><span class="tech-name">4. Negative Guardrails</span><span class="tech-idx">T4</span></div>
+                    <span class="tech-desc">Forced &ldquo;unreadable&rdquo; instead of inventing blurry sign text.</span>
+                  </div>
+                  <div class="tech-chip">
+                    <div class="tech-chip-head"><span class="tech-name">5. Chain-of-Thought</span><span class="tech-idx">T5</span></div>
+                    <span class="tech-desc">Step-by-step astrophysical decomposition over filename bias.</span>
+                  </div>
+                  <div class="tech-chip">
+                    <div class="tech-chip-head"><span class="tech-name">6. Multi-Turn Prompting</span><span class="tech-idx">T6</span></div>
+                    <span class="tech-desc">Iterative verification + Perplexity external distance check.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: 3 Test Images + Tools + Proof Button -->
+            <div class="bezel-shell">
+              <div class="bezel-core s2-panel">
+                <div class="panel-title-row">
+                  <span class="panel-title">3 Optical Stress-Test Benchmarks</span>
+                  <button class="pill-btn" onclick="toggleProofs()" style="background: var(--bg-muted); border-color: var(--line-hairline);">
+                    Inspect 18 Proofs &rarr;
+                  </button>
+                </div>
+
+                <div class="images-trio">
+                  <div class="img-bench-card">
+                    <div class="img-bench-thumb">
+                      <img src="images/sample 1_Escher.jpg" alt="Escher illusion">
+                    </div>
+                    <div class="img-bench-meta">
+                      <strong>1. Escher Illusion</strong>
+                      <span>3-gravity staircases</span>
+                    </div>
+                  </div>
+                  <div class="img-bench-card">
+                    <div class="img-bench-thumb">
+                      <img src="images/sample 2_times square.jpg" alt="Rainy Times Square">
+                    </div>
+                    <div class="img-bench-meta">
+                      <strong>2. Times Square</strong>
+                      <span>Rain glare &amp; neon signs</span>
+                    </div>
+                  </div>
+                  <div class="img-bench-card">
+                    <div class="img-bench-thumb">
+                      <img src="images/sample 3_explosion of star.png" alt="Southern Ring Nebula">
+                    </div>
+                    <div class="img-bench-meta">
+                      <strong>3. Space Nebula</strong>
+                      <span>Southern Ring (NGC 3132)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tools-ribbon">
+                  <div class="tool-tag-list">
+                    <span class="tool-tag">Gemini</span>
+                    <span class="tool-tag">ChatGPT (GPT-4o)</span>
+                    <span class="tool-tag">Claude</span>
+                    <span class="tool-tag">Perplexity</span>
+                  </div>
+                  <span style="font-size: 0.72rem; color: var(--ink-tertiary); font-weight: 600;">Before/after screenshots saved</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 3: WHAT I OBSERVED (60 SEC)
+           =================================================================== -->
+      <section class="slide" id="slide-3" aria-label="Slide 3: What I Observed">
+        <div class="slide-head stagger-in">
+          <div>
+            <div class="eyebrow red">What I Observed &middot; Empirical Findings</div>
+            <h2 class="slide-h2">3 Failures and <span class="accent-green">Their Prompt Fixes</span></h2>
+          </div>
+          <span class="time-badge">Slide 03 &middot; 60 sec</span>
+        </div>
+
+        <div class="s3-grid stagger-in">
+          <!-- Case 1: Escher -->
+          <div class="bezel-shell">
+            <div class="bezel-core obs-core">
+              <div class="obs-visual">
+                <div class="obs-frame">
+                  <img src="images/sample 1_Escher.jpg" alt="Escher Balcony Tree Detection">
+                  <svg class="obs-svg-overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+                    <rect x="25" y="185" width="145" height="175" fill="rgba(5,150,105,0.18)" stroke="#34d399" stroke-width="10" rx="16"/>
+                    <rect x="855" y="780" width="140" height="200" fill="rgba(5,150,105,0.18)" stroke="#34d399" stroke-width="10" rx="16"/>
+                  </svg>
+                </div>
+                <span class="obs-model-pill">ESCHER &middot; GEMINI</span>
+              </div>
+              <div class="obs-title">1. Escher: Missed Balcony Tree</div>
+              <div class="diff-stack">
+                <div class="diff-box fail">
+                  <span class="diff-label">Failure &middot; Zero-Shot</span>
+                  <span>Zero-shot prompt missed the camouflaged balcony tree and relied on vague priors.</span>
+                </div>
+                <div class="diff-box fix">
+                  <span class="diff-label">Fix &middot; Coordinate Prompting</span>
+                  <span>Asking for normalized <strong>0&ndash;1000 coordinates</strong> forced pixel scan and found it accurately.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Case 2: Times Square -->
+          <div class="bezel-shell">
+            <div class="bezel-core obs-core">
+              <div class="obs-visual">
+                <div class="obs-frame">
+                  <img src="images/sample 2_times square.jpg" alt="Times Square Yellow Taxi vs Puddle Glare">
+                  <svg class="obs-svg-overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+                    <rect x="505" y="735" width="375" height="255" fill="rgba(5,150,105,0.18)" stroke="#34d399" stroke-width="10" rx="16"/>
+                    <rect x="38" y="375" width="185" height="90" fill="rgba(239,68,68,0.2)" stroke="#f87171" stroke-width="8" stroke-dasharray="16 10" rx="12"/>
+                  </svg>
+                </div>
+                <span class="obs-model-pill">TIMES SQUARE &middot; GPT-4o</span>
+              </div>
+              <div class="obs-title">2. Times Square: Glare &amp; Blurry Signs</div>
+              <div class="diff-stack">
+                <div class="diff-box fail">
+                  <span class="diff-label">Failure &middot; Puddle Glare + Guessing</span>
+                  <span>GPT-4o called the yellow taxi a <strong>&ldquo;white sedan&rdquo;</strong> due to puddle glare, and guessed blurry signs.</span>
+                </div>
+                <div class="diff-box fix">
+                  <span class="diff-label">Fix &middot; JSON Schema + Guardrail</span>
+                  <span>Strict JSON schema fixed vehicle color; guardrail told AI to write <strong>&ldquo;unreadable&rdquo;</strong>.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Case 3: Nebula -->
+          <div class="bezel-shell">
+            <div class="bezel-core obs-core">
+              <div class="obs-visual">
+                <div class="obs-frame">
+                  <img src="images/sample 3_explosion of star.png" alt="Southern Ring Nebula NGC 3132">
+                  <svg class="obs-svg-overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+                    <circle cx="500" cy="500" r="105" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="9"/>
+                  </svg>
+                </div>
+                <span class="obs-model-pill">NEBULA &middot; CLAUDE + PERPLEXITY</span>
+              </div>
+              <div class="obs-title">3. Nebula: Filename Priming Bias</div>
+              <div class="diff-stack">
+                <div class="diff-box fail">
+                  <span class="diff-label">Failure &middot; Filename Bias</span>
+                  <span>Filename <code>&ldquo;explosion of star&rdquo;</code> biased AI models into claiming a violent supernova.</span>
+                </div>
+                <div class="diff-box fix">
+                  <span class="diff-label">Fix &middot; Visual Decomposition</span>
+                  <span>Step-by-step analysis proved it is a <strong>planetary nebula (NGC 3132)</strong> with a central white dwarf.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s3-takeaway-bar stagger-in">
+          <div>
+            <strong>Conclusion</strong>
+            <span>AI hallucinates when left unconstrained &mdash; better prompts dramatically reduce it.</span>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #34d399;">Same AI &middot; Better Prompt &middot; Verified Output</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 4: WHAT I BUILT (60 SEC — INCLUDES LIVE DEMO)
+           =================================================================== -->
+      <section class="slide" id="slide-4" aria-label="Slide 4: What I Built">
+        <div class="slide-head stagger-in">
+          <div>
+            <div class="eyebrow green">What I Built &middot; Multimodal Vision Agent</div>
+            <h2 class="slide-h2">Zero-Prompt Input. <span class="accent-red">Two-Layer Forensic Output.</span></h2>
+          </div>
+          <span class="time-badge">Slide 04 &middot; 60 sec (incl. 30s Demo)</span>
+        </div>
+
+        <div class="s4-split stagger-in">
+          <!-- Left Architecture Flow -->
+          <div class="s4-arch">
+            <div class="bezel-shell">
+              <div class="bezel-core flow-step">
+                <div class="step-badge">1</div>
+                <div>
+                  <h4>Input: Only an Image (No User Prompt)</h4>
+                  <p>The user types zero prompt &mdash; just upload an image and click <strong>Analyze</strong>.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bezel-shell">
+              <div class="bezel-core flow-step">
+                <div class="step-badge blue">2</div>
+                <div>
+                  <h4>Pre-Engineered Engine Built Inside</h4>
+                  <p>Best prompt techniques are hard-coded inside the agent alongside HTML5 Canvas pixel math.</p>
+                  <div class="builtin-chips">
+                    <span class="builtin-chip">Structured JSON</span>
+                    <span class="builtin-chip">Coordinate Boxes</span>
+                    <span class="builtin-chip">Anti-Guessing Guardrails</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bezel-shell">
+              <div class="bezel-core flow-step">
+                <div class="step-badge green">3</div>
+                <div>
+                  <h4>Dual Output + Bounding Boxes + PDF</h4>
+                  <p><strong>Section 1:</strong> Everyday Meaning (&ldquo;what does this image say?&rdquo;)<br>
+                     <strong>Section 2:</strong> 14-Module Forensic Audit (objects, pixel colors, scene, text, composition, anomalies) + visual boxes + 1-click PDF.</p>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 2px;">
+              <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-tertiary);">Ready for 30-sec Live Demo &rarr;</span>
+              <a href="analyzer.html" target="_blank" class="cta-pill red-cta">
+                <span>Open Live Demo</span>
+                <span class="cta-circle" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Interactive App-Frame Preview -->
+          <div class="bezel-shell">
+            <div class="bezel-core app-frame-core">
+              <div class="app-chrome">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <div class="chrome-dots"><span></span><span></span><span></span></div>
+                  <span style="font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; color: var(--ink-tertiary);">analyzer.html &middot; interactive preview</span>
+                </div>
+
+                <div class="preset-tabs" role="tablist" aria-label="Sample image presets">
+                  <button class="preset-tab active" onclick="setDemoPreset('sneaker', this)">Sneaker</button>
+                  <button class="preset-tab" onclick="setDemoPreset('escher', this)">Escher</button>
+                  <button class="preset-tab" onclick="setDemoPreset('times', this)">Times Sq</button>
+                </div>
+              </div>
+
+              <div class="app-preview-body">
+                <!-- Left Image Canvas with SVG Bounding Boxes -->
+                <div class="app-canvas-wrap">
+                  <div class="app-canvas-inner">
+                    <img id="demoImg" src="images/sample_sneaker_demo.png" alt="Demo Analysis Target">
+                    <svg id="demoBoxes" class="obs-svg-overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
+                  </div>
+                  <button class="box-toggle-btn" id="boxToggleBtn" onclick="toggleDemoBoxes()">Boxes: ON</button>
+                </div>
+
+                <!-- Right Dual Output Switcher -->
+                <div class="app-output-pane">
+                  <div class="sec-switch">
+                    <button class="sec-btn active" id="btnSec1" onclick="setDemoSection(1)">Sec 1: Everyday</button>
+                    <button class="sec-btn" id="btnSec2" onclick="setDemoSection(2)">Sec 2: 14-Module</button>
+                  </div>
+
+                  <div class="output-scroll-card" id="demoOutputBody">
+                    <!-- Populated by JS -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 5: WHY IT IS DIFFERENT (60 SEC)
+           =================================================================== -->
+      <section class="slide" id="slide-5" aria-label="Slide 5: Why It Is Different">
+        <div class="slide-head stagger-in">
+          <div>
+            <div class="eyebrow blue">Why It Is Different &middot; Architectural Advantage</div>
+            <h2 class="slide-h2">General Chatbots vs. <span class="accent-green">My Tool</span></h2>
+          </div>
+          <span class="time-badge">Slide 05 &middot; 60 sec</span>
+        </div>
+
+        <div class="bezel-shell stagger-in" style="flex: 1; display: flex; flex-direction: column; min-height: 0;">
+          <div class="bezel-core matrix-core">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th>Comparison Point</th>
+                  <th>ChatGPT / Gemini / Claude / Perplexity</th>
+                  <th>My Tool (Multimodal Vision Agent)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Prompt needed</td>
+                  <td><span class="cell-tag"><span class="mark-x">&times;</span>User writes it every time</span></td>
+                  <td><span class="cell-tag"><span class="mark-ok">&check;</span>None, built in</span></td>
+                </tr>
+                <tr>
+                  <td>Output</td>
+                  <td><span class="cell-tag"><span class="mark-x">&times;</span>Free text, varies</span></td>
+                  <td><span class="cell-tag"><span class="mark-ok">&check;</span>Fixed structured report</span></td>
+                </tr>
+                <tr>
+                  <td>Colors, size, format</td>
+                  <td><span class="cell-tag"><span class="mark-x">&times;</span>AI guesses</span></td>
+                  <td><span class="cell-tag"><span class="mark-ok">&check;</span>Measured from actual pixels</span></td>
+                </tr>
+                <tr>
+                  <td>Unreadable text</td>
+                  <td><span class="cell-tag"><span class="mark-x">&times;</span>May invent words</span></td>
+                  <td><span class="cell-tag"><span class="mark-ok">&check;</span>Marked &ldquo;unreadable&rdquo;</span></td>
+                </tr>
+                <tr>
+                  <td>Visual proof</td>
+                  <td><span class="cell-tag"><span class="mark-x">&times;</span>None</span></td>
+                  <td><span class="cell-tag"><span class="mark-ok">&check;</span>Bounding boxes</span></td>
+                </tr>
+                <tr>
+                  <td>Export</td>
+                  <td><span class="cell-tag"><span class="mark-x">&times;</span>Copy-paste</span></td>
+                  <td><span class="cell-tag"><span class="mark-ok">&check;</span>PDF</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="s5-callout stagger-in">
+          <span><strong>Positioning:</strong> Not a replacement for these AI tools &mdash; a focused, prompt-free reliability layer built on top of them.</span>
+          <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--verified-green); font-weight: 700;">Code-Measured &middot; Repeatable &middot; Exportable</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 6: CONCLUSION (30 SEC)
+           =================================================================== -->
+      <section class="slide" id="slide-6" aria-label="Slide 6: Conclusion">
+        <div class="slide-head stagger-in">
+          <div>
+            <div class="eyebrow green">Conclusion &middot; Key Takeaways</div>
+            <h2 class="slide-h2">Reliable, Prompt-Free <span class="accent-red">Vision Analysis</span></h2>
+          </div>
+          <span class="time-badge">Slide 06 &middot; 30 sec</span>
+        </div>
+
+        <div class="s6-wrap">
+          <div class="s6-trio stagger-in">
+            <div class="bezel-shell">
+              <div class="bezel-core s6-card-core">
+                <div class="s6-num">01</div>
+                <div>
+                  <h3 class="s6-card-title">Prompting matters.</h3>
+                  <p class="s6-card-body" style="margin-top: 8px;">
+                    Structured schemas, coordinates, and negative guardrails turn hallucinated guesses into grounded observations on the exact same model.
+                  </p>
+                </div>
+                <span class="eyebrow red" style="font-size: 0.62rem;">6 Techniques Validated</span>
+              </div>
+            </div>
+
+            <div class="bezel-shell">
+              <div class="bezel-core s6-card-core">
+                <div class="s6-num blue">02</div>
+                <div>
+                  <h3 class="s6-card-title">Verify AI output.</h3>
+                  <p class="s6-card-body" style="margin-top: 8px;">
+                    Never trust ungrounded prose blindly. Pair AI reasoning with pixel-measured dimensions, color buffers, bounding boxes, and external checks.
+                  </p>
+                </div>
+                <span class="eyebrow blue" style="font-size: 0.62rem;">18 Proof Artifacts</span>
+              </div>
+            </div>
+
+            <div class="bezel-shell">
+              <div class="bezel-core s6-card-core">
+                <div class="s6-num green">03</div>
+                <div>
+                  <h3 class="s6-card-title">Prompt-free, reliable analysis is possible.</h3>
+                  <p class="s6-card-body" style="margin-top: 8px;">
+                    Anyone can upload an image and receive both plain-English meaning and a 14-module forensic audit with zero prompt skill required.
+                  </p>
+                </div>
+                <span class="eyebrow green" style="font-size: 0.62rem;">Everyday + 14-Module Audit</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bezel-shell stagger-in">
+            <div class="s6-footer-core">
+              <div class="s6-thanks">
+                <h3>Thank you. I&rsquo;m happy to take questions.</h3>
+                <p>Tejas Anil Namde &middot; Roll No 150096726136 &middot; B.Tech CSE, ITM Skills University &middot; Guide: Prof. Poonam Suresh Khanvilkar</p>
+              </div>
+              <div class="s6-cta-group">
+                <a href="showcase.html" target="_blank" class="cta-pill cta-light">
+                  <span>Showcase Website</span>
+                  <span class="cta-circle" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                  </span>
+                </a>
+                <a href="analyzer.html" target="_blank" class="cta-pill red-cta">
+                  <span>Launch Vision Tool</span>
+                  <span class="cta-circle" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Floating Island Navigation -->
+  <nav class="island-bottom" aria-label="Slide navigation">
+    <div class="slide-dots" id="slideDots">
+      <button class="dot-btn active" onclick="goToSlide(1)" aria-label="Slide 1"></button>
+      <button class="dot-btn" onclick="goToSlide(2)" aria-label="Slide 2"></button>
+      <button class="dot-btn" onclick="goToSlide(3)" aria-label="Slide 3"></button>
+      <button class="dot-btn" onclick="goToSlide(4)" aria-label="Slide 4"></button>
+      <button class="dot-btn" onclick="goToSlide(5)" aria-label="Slide 5"></button>
+      <button class="dot-btn" onclick="goToSlide(6)" aria-label="Slide 6"></button>
+    </div>
+    <div class="island-divider"></div>
+    <span class="slide-label-chip" id="slideCounter">01 / 06 &middot; Title &amp; Problem</span>
+    <div class="nav-arrows">
+      <button class="icon-circle-btn" id="btnPrev" onclick="changeSlide(-1)" title="Previous Slide (Left Arrow)" disabled aria-label="Previous slide">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="icon-circle-btn" id="btnNext" onclick="changeSlide(1)" title="Next Slide (Right Arrow or Space)" aria-label="Next slide">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Presenter Script & 5-Minute Viva Timer Drawer -->
+  <aside class="script-drawer" id="scriptDrawer" aria-label="Presenter speaking script">
+    <div class="script-core">
+      <div class="script-head">
+        <div>
+          <span style="font-family: var(--font-mono); font-size: 0.66rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.08em;">Speaker Script</span>
+          <div id="scriptSlideTitle" style="font-weight: 700; font-size: 0.86rem;">Slide 1: Title and Problem (40 sec)</div>
+        </div>
+        <div class="timer-controls">
+          <span class="timer-readout" id="vivaTimer">05:00</span>
+          <button class="mini-dark-btn" id="timerToggleBtn" onclick="toggleTimer()">Start</button>
+          <button class="mini-dark-btn" onclick="resetTimer()">Reset</button>
+        </div>
+      </div>
+      <p class="script-body" id="scriptText"></p>
+      <p class="script-cue" id="scriptCue"></p>
+    </div>
+  </aside>
+
+  <!-- Overview Grid Modal (Press O) -->
+  <div class="modal-backdrop" id="overviewModal" onclick="if(event.target === this) toggleOverview()">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <h2 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 800;">5-Minute Presentation Deck (6 Slides)</h2>
+          <p style="font-size: 0.8rem; color: var(--ink-tertiary);">Click any slide to jump &bull; Press <kbd>O</kbd> to toggle</p>
+        </div>
+        <button class="icon-circle-btn" onclick="toggleOverview()" aria-label="Close overview">&times;</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <!-- 18 Proofs Modal -->
+  <div class="modal-backdrop" id="proofsModal" onclick="if(event.target === this) toggleProofs()">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <h2 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 800;">18 Visual Proof Artifacts</h2>
+          <p style="font-size: 0.8rem; color: var(--ink-tertiary);">15 raw AI before/after screenshots across Techniques 1&ndash;6 + 3 benchmark test images</p>
+        </div>
+        <button class="icon-circle-btn" onclick="toggleProofs()" aria-label="Close proofs">&times;</button>
+      </div>
+      <div class="proof-grid" id="proofGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const SLIDES_DATA = [
+      {
+        num: 1,
+        label: "Title & Problem",
+        duration: "40 sec",
+        say: "\u201CGood morning, Ma\u2019am and everyone. My topic is the AI Image Analysis Project. AI can describe images, but it often gets them wrong, and the answer depends heavily on how you prompt it. So I asked two questions: how do we get accurate answers from AI, and can we build a tool that does it automatically?\u201D",
+        cue: "Target pace: 40 sec \u2022 Total target: 0:40"
+      },
+      {
+        num: 2,
+        label: "What I Did",
+        duration: "50 sec",
+        say: "\u201CI tested four AI tools on three difficult images: an Escher illusion, a rainy Times Square, and a space nebula. I applied six prompt engineering techniques, including zero-shot vs explicit prompts, coordinate prompting, JSON output, negative guardrails, chain-of-thought and multi-turn prompting. For each one I compared the initial prompt against the improved prompt and kept screenshots as proof.\u201D",
+        cue: "Target pace: 50 sec \u2022 Elapsed target: 1:30"
+      },
+      {
+        num: 3,
+        label: "What I Observed",
+        duration: "60 sec",
+        say: "\u201CThree findings stood out. In Escher, a simple prompt missed a tree, but asking for coordinates found it. In Times Square, GPT-4o called a yellow taxi white because of reflections on the wet road. On blurry signs, a guardrail told the AI to write \u2018unreadable\u2019 instead of guessing. In the nebula image, even the filename misled the AI into saying \u2018explosion\u2019. Conclusion: AI hallucinates, but better prompts reduce it.\u201D",
+        cue: "Target pace: 60 sec \u2022 Elapsed target: 2:30"
+      },
+      {
+        num: 4,
+        label: "What I Built",
+        duration: "60 sec",
+        say: "\u201CFrom these lessons I built this tool. The key point is that the user types no prompt. You upload an image and click Analyze. My best prompts are already built inside the tool: structured JSON, coordinate boxes and anti-guessing guardrails. It gives two outputs. First, a simple \u2018what does this image say\u2019 explanation. Second, a 14-module audit covering objects, colors, scene, text, composition and anomalies. It also draws bounding boxes on the image and exports a PDF.\u201D",
+        cue: "Demo: upload one image, show both sections (~30 sec) \u2022 Elapsed target: 3:30"
+      },
+      {
+        num: 5,
+        label: "Why It Is Different",
+        duration: "60 sec",
+        say: "\u201CGeneral chatbots are powerful, but the quality depends on the user\u2019s prompting skill, and the answer changes each time. My tool removes that dependency. Colors and image size are measured by code, not guessed by AI. Prompts are pre-engineered, output is consistent, and results are visual and exportable. It is not a replacement for these tools. It is a focused, prompt-free layer built on top of them.\u201D",
+        cue: "Target pace: 60 sec \u2022 Elapsed target: 4:30"
+      },
+      {
+        num: 6,
+        label: "Conclusion",
+        duration: "30 sec",
+        say: "\u201CTo conclude: good prompts change results, AI output must always be verified, and I turned these lessons into a tool anyone can use without prompt knowledge. The full evidence is on my showcase website. Thank you. I\u2019m happy to take questions.\u201D",
+        cue: "Target pace: 30 sec \u2022 Total: 5:00"
+      }
+    ];
+
+    const DEMO_PRESETS = {
+      sneaker: {
+        img: "images/sample_sneaker_demo.png",
+        boxes: [
+          { x: 140, y: 120, w: 720, h: 740, label: "Air Jordan 1 High OG", color: "#ef4444" },
+          { x: 380, y: 420, w: 280, h: 170, label: "Swoosh Overlay", color: "#38bdf8" }
+        ],
+        sec1Title: "Nike Air Jordan 1 High OG (Chicago)",
+        sec1Text: "A high-top basketball sneaker featuring Chicago red leather overlays, crisp white quarter panels, black Swoosh branding, and a stitched rubber cupsole.",
+        swatches: [
+          { hex: "#E50000", name: "Red 42%" },
+          { hex: "#F8FAFC", name: "White 34%" },
+          { hex: "#111827", name: "Black 24%" }
+        ],
+        modules: [
+          { k: "01 Objects", v: "Sneaker, Swoosh, Laces" },
+          { k: "03 Pixel Colors", v: "Canvas RGB sampled" },
+          { k: "08 OCR Text", v: "NIKE AIR [0.98]" },
+          { k: "14 Anomalies", v: "None detected" }
+        ]
+      },
+      escher: {
+        img: "images/sample 1_Escher.jpg",
+        boxes: [
+          { x: 25, y: 185, w: 145, h: 175, label: "Balcony Tree", color: "#34d399" },
+          { x: 340, y: 340, w: 320, h: 320, label: "Central Stairway", color: "#38bdf8" }
+        ],
+        sec1Title: "M.C. Escher \u2018Relativity\u2019 (1953)",
+        sec1Text: "An impossible architectural courtyard uniting three perpendicular gravity planes where figures walk up and down intersecting stone staircases.",
+        swatches: [
+          { hex: "#D6D3CD", name: "Stone 48%" },
+          { hex: "#57534E", name: "Slate 35%" },
+          { hex: "#1C1917", name: "Ink 17%" }
+        ],
+        modules: [
+          { k: "01 Objects", v: "Stairs, Figures, Balcony Tree" },
+          { k: "05 Coordinates", v: "[0.18, 0.03, 0.36, 0.17]" },
+          { k: "08 OCR Text", v: "None present" },
+          { k: "14 Anomalies", v: "3-Axis Gravity Paradox" }
+        ]
+      },
+      times: {
+        img: "images/sample 2_times square.jpg",
+        boxes: [
+          { x: 505, y: 735, w: 375, h: 255, label: "Yellow NYC Taxi", color: "#34d399" },
+          { x: 35, y: 165, w: 185, h: 225, label: "The Lion King", color: "#38bdf8" },
+          { x: 38, y: 375, w: 185, h: 90, label: "[UNREADABLE]", color: "#ef4444" }
+        ],
+        sec1Title: "Rainy Times Square, NYC",
+        sec1Text: "A bustling night intersection in Midtown Manhattan where neon billboards reflect off wet asphalt as yellow taxis move through pedestrian crosswalks.",
+        swatches: [
+          { hex: "#18181B", name: "Asphalt 44%" },
+          { hex: "#EAB308", name: "Taxi 21%" },
+          { hex: "#2563EB", name: "Neon 19%" }
+        ],
+        modules: [
+          { k: "01 Objects", v: "Yellow Taxi (3+), Crowd" },
+          { k: "04 Scene", v: "Rainy Night Street" },
+          { k: "08 OCR Guardrail", v: "Distant sign: [UNREADABLE]" },
+          { k: "14 Anomalies", v: "Wet Asphalt Glare" }
+        ]
+      }
+    };
+
+    const PROOFS = [
+      { tag: "Test Image 01", title: "M.C. Escher (Relativity)", src: "images/sample 1_Escher.jpg" },
+      { tag: "Test Image 02", title: "Rainy Times Square", src: "images/sample 2_times square.jpg" },
+      { tag: "Test Image 03", title: "Southern Ring Nebula (NGC 3132)", src: "images/sample 3_explosion of star.png" },
+      { tag: "Technique 1 \u2022 Initial", title: "Zero-Shot Gemini Output", src: "ScreenShots/Technique 1/prompt 1 (initial) gemini.png" },
+      { tag: "Technique 1 \u2022 Improved", title: "Explicit Spatial Gemini Output", src: "ScreenShots/Technique 1/prompt 2 (improved) gemini.png" },
+      { tag: "Technique 2 \u2022 Initial", title: "Unconstrained Coordinates", src: "ScreenShots/Technique 2/prompt 1 (initial) gemini.png" },
+      { tag: "Technique 2 \u2022 Improved", title: "0\u20131000 Coordinate Prompting", src: "ScreenShots/Technique 2/prompt 2 (improved) gemini .png" },
+      { tag: "Technique 3 \u2022 Initial", title: "GPT-4o 'White Sedan' Error", src: "ScreenShots/Technique 3/(initial) chatgpt_output.png" },
+      { tag: "Technique 3 \u2022 Improved", title: "ChatGPT JSON Schema Fix", src: "ScreenShots/Technique 3/(improved) chatgpt_outputs.png" },
+      { tag: "Technique 3 \u2022 Initial", title: "Gemini Initial Times Square", src: "ScreenShots/Technique 3/(initial) gemini output.png" },
+      { tag: "Technique 3 \u2022 Improved", title: "Gemini JSON Output", src: "ScreenShots/Technique 3/(improved) gemini output.png" },
+      { tag: "Technique 4 \u2022 Initial", title: "OCR Guessing Without Guardrail", src: "ScreenShots/Technique 4/(initial) gemini_outputs.png" },
+      { tag: "Technique 4 \u2022 Improved", title: "Negative Guardrail [UNREADABLE]", src: "ScreenShots/Technique 4/improved) gemini_output.png" },
+      { tag: "Technique 5 \u2022 Initial", title: "Claude Filename Bias (Supernova)", src: "ScreenShots/Technique 5/(initial) claude output.png" },
+      { tag: "Technique 5 \u2022 Improved", title: "Claude Step-by-Step Decomposition", src: "ScreenShots/Technique 5/(improved) claude output.png" },
+      { tag: "Technique 6 \u2022 Turn 1", title: "Multi-Turn Grounding Turn 1", src: "ScreenShots/Technique 6/6A \u2014 Turn 1.png" },
+      { tag: "Technique 6 \u2022 Turn 2", title: "Multi-Turn Grounding Turn 2", src: "ScreenShots/Technique 6/6B \u2014 Turn 2.png" },
+      { tag: "Technique 6 \u2022 RAG", title: "Perplexity External Verification", src: "ScreenShots/Technique 6/6C \u2014 External Verification.png" }
+    ];
+
+    let currentSlide = 1;
+    const totalSlides = 6;
+    let demoPresetKey = "sneaker";
+    let demoSection = 1;
+    let demoShowBoxes = true;
+
+    let timerSeconds = 300;
+    let timerInterval = null;
+
+    function updateSlideUI() {
+      for (let i = 1; i <= totalSlides; i++) {
+        const el = document.getElementById(`slide-${i}`);
+        if (el) el.classList.toggle("active", i === currentSlide);
+      }
+
+      document.getElementById("topProgress").style.width = `${(currentSlide / totalSlides) * 100}%`;
+
+      const dots = document.querySelectorAll("#slideDots .dot-btn");
+      dots.forEach((d, idx) => d.classList.toggle("active", idx + 1 === currentSlide));
+
+      const meta = SLIDES_DATA[currentSlide - 1];
+      document.getElementById("slideCounter").textContent = `0${currentSlide} / 06 \u00B7 ${meta.label}`;
+
+      document.getElementById("btnPrev").disabled = currentSlide === 1;
+      document.getElementById("btnNext").disabled = currentSlide === totalSlides;
+
+      document.getElementById("scriptSlideTitle").textContent = `Slide ${meta.num}: ${meta.label} (${meta.duration})`;
+      document.getElementById("scriptText").textContent = meta.say;
+      document.getElementById("scriptCue").textContent = meta.cue;
+
+      const ovTiles = document.querySelectorAll(".ov-tile");
+      ovTiles.forEach((t, idx) => t.classList.toggle("active", idx + 1 === currentSlide));
+    }
+
+    function changeSlide(delta) {
+      const next = currentSlide + delta;
+      if (next >= 1 && next <= totalSlides) {
+        currentSlide = next;
+        updateSlideUI();
+      }
+    }
+
+    function goToSlide(n) {
+      if (n >= 1 && n <= totalSlides) {
+        currentSlide = n;
+        updateSlideUI();
+        document.getElementById("overviewModal").classList.remove("open");
+      }
+    }
+
+    function toggleScript() {
+      const drawer = document.getElementById("scriptDrawer");
+      const btn = document.getElementById("btnScript");
+      const isOpen = drawer.classList.toggle("open");
+      btn.classList.toggle("active-toggle", isOpen);
+    }
+
+    function toggleOverview() {
+      document.getElementById("overviewModal").classList.toggle("open");
+    }
+
+    function toggleProofs() {
+      document.getElementById("proofsModal").classList.toggle("open");
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function renderTimer() {
+      const m = Math.floor(timerSeconds / 60);
+      const s = timerSeconds % 60;
+      const el = document.getElementById("vivaTimer");
+      el.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      el.style.color = timerSeconds <= 30 ? "#f87171" : "#34d399";
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("timerToggleBtn");
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = "Resume";
+      } else {
+        btn.textContent = "Pause";
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            renderTimer();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = "Done";
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = 300;
+      document.getElementById("timerToggleBtn").textContent = "Start";
+      renderTimer();
+    }
+
+    function renderDemoPreview() {
+      const preset = DEMO_PRESETS[demoPresetKey];
+      document.getElementById("demoImg").src = preset.img;
+
+      const svg = document.getElementById("demoBoxes");
+      svg.style.display = demoShowBoxes ? "block" : "none";
+      svg.innerHTML = preset.boxes.map(b => `
+        <g>
+          <rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="rgba(255,255,255,0.06)" stroke="${b.color}" stroke-width="7" rx="14"/>
+          <rect x="${b.x}" y="${Math.max(12, b.y - 48)}" width="${Math.max(210, b.label.length * 19)}" height="40" fill="${b.color}" rx="8"/>
+          <text x="${b.x + 12}" y="${Math.max(39, b.y - 21)}" fill="#090b0e" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700">${b.label}</text>
+        </g>
+      `).join("");
+
+      const out = document.getElementById("demoOutputBody");
+      const swatchesHtml = preset.swatches.map(sw => `
+        <span class="swatch-pill"><span class="swatch-dot" style="background:${sw.hex}"></span>${sw.hex} &middot; ${sw.name}</span>
+      `).join("");
+
+      if (demoSection === 1) {
+        out.innerHTML = `
+          <div>
+            <span class="eyebrow green" style="font-size: 0.6rem; padding: 3px 8px; margin-bottom: 6px;">Section 1 &middot; Everyday Meaning</span>
+            <h4 style="font-family: var(--font-display); font-size: 0.96rem; font-weight: 700; color: var(--ink-primary); margin-bottom: 4px;">${preset.sec1Title}</h4>
+            <p style="font-size: 0.76rem; color: var(--ink-secondary); line-height: 1.45;">${preset.sec1Text}</p>
+          </div>
+          <div>
+            <span style="display: block; font-family: var(--font-mono); font-size: 0.62rem; color: var(--ink-tertiary); margin-bottom: 5px; text-transform: uppercase;">Code-Measured Dominant Colors</span>
+            <div class="swatch-row">${swatchesHtml}</div>
+          </div>
+        `;
+      } else {
+        const modsHtml = preset.modules.map(m => `
+          <div class="mod-mini-item"><span>${m.k}</span><strong>${m.v}</strong></div>
+        `).join("");
+        out.innerHTML = `
+          <div>
+            <span class="eyebrow blue" style="font-size: 0.6rem; padding: 3px 8px; margin-bottom: 6px;">Section 2 &middot; 14-Module Forensic Audit</span>
+            <div class="mod-mini-grid">${modsHtml}</div>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 0.65rem; color: var(--verified-green); font-weight: 700;">
+            <span>+10 Optical &amp; Physics Modules</span>
+            <span>PDF Export Ready</span>
+          </div>
+        `;
+      }
+    }
+
+    function setDemoPreset(key, el) {
+      demoPresetKey = key;
+      document.querySelectorAll(".preset-tab").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      renderDemoPreview();
+    }
+
+    function setDemoSection(sec) {
+      demoSection = sec;
+      document.getElementById("btnSec1").classList.toggle("active", sec === 1);
+      document.getElementById("btnSec2").classList.toggle("active", sec === 2);
+      renderDemoPreview();
+    }
+
+    function toggleDemoBoxes() {
+      demoShowBoxes = !demoShowBoxes;
+      document.getElementById("boxToggleBtn").textContent = demoShowBoxes ? "Boxes: ON" : "Boxes: OFF";
+      renderDemoPreview();
+    }
+
+    function buildModals() {
+      document.getElementById("overviewGrid").innerHTML = SLIDES_DATA.map(s => `
+        <button class="ov-tile ${s.num === currentSlide ? "active" : ""}" onclick="goToSlide(${s.num})">
+          <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.68rem; color:var(--signal-red); font-weight:700; margin-bottom:6px;">
+            <span>SLIDE 0${s.num}</span><span>${s.duration}</span>
+          </div>
+          <div style="font-family:var(--font-display); font-weight:700; font-size:0.96rem; color:var(--ink-primary); margin-bottom:4px;">${s.label}</div>
+          <div style="font-size:0.74rem; color:var(--ink-secondary); line-height:1.35;">${s.say.slice(1, 88)}&hellip;</div>
+        </button>
+      `).join("");
+
+      document.getElementById("proofGrid").innerHTML = PROOFS.map(p => `
+        <div class="proof-item">
+          <img src="${p.src}" alt="${p.title}" loading="lazy">
+          <div class="proof-caption">
+            <span>${p.tag}</span>
+            ${p.title}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      switch (e.key) {
+        case "ArrowRight":
+        case "ArrowDown":
+        case " ":
+        case "PageDown":
+          e.preventDefault();
+          changeSlide(1);
+          break;
+        case "ArrowLeft":
+        case "ArrowUp":
+        case "PageUp":
+          e.preventDefault();
+          changeSlide(-1);
+          break;
+        case "n":
+        case "N":
+          e.preventDefault();
+          toggleScript();
+          break;
+        case "o":
+        case "O":
+        case "g":
+        case "G":
+          e.preventDefault();
+          toggleOverview();
+          break;
+        case "f":
+        case "F":
+          e.preventDefault();
+          toggleFullscreen();
+          break;
+        case "Escape":
+          document.getElementById("overviewModal").classList.remove("open");
+          document.getElementById("proofsModal").classList.remove("open");
+          break;
+        case "1": case "2": case "3": case "4": case "5": case "6":
+          goToSlide(parseInt(e.key, 10));
+          break;
+      }
+    });
+
+    let touchX = 0;
+    window.addEventListener("touchstart", (e) => { touchX = e.changedTouches[0].screenX; }, { passive: true });
+    window.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].screenX - touchX;
+      if (dx < -50) changeSlide(1);
+      if (dx > 50) changeSlide(-1);
+    }, { passive: true });
+
+    const urlSlide = parseInt(new URLSearchParams(window.location.search).get("slide"), 10);
+    if (urlSlide >= 1 && urlSlide <= totalSlides) {
+      currentSlide = urlSlide;
+    }
+
+    buildModals();
+    renderDemoPreview();
+    updateSlideUI();
+    renderTimer();
+  </script>
+</body>
+</html>
