@@ -1,7 +1,8 @@
 const CANDIDATE_GEMINI_MODELS = [
   "gemini-2.5-flash",
+  "gemini-2.0-flash",
   "gemini-2.5-flash-lite",
-  "gemini-2.0-flash"
+  "gemini-2.0-flash-lite"
 ];
 
 const DEFAULT_PROMPT =
@@ -17,6 +18,30 @@ function parseJsonBody(req) {
     }
   }
   return req.body;
+}
+
+async function queryGeminiModel(model, apiKey, contents, useThinkingZero) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 18000);
+  try {
+    const generationConfig = {
+      responseMimeType: "application/json",
+      maxOutputTokens: 4096,
+      ...(useThinkingZero ? { thinkingConfig: { thinkingBudget: 0 } } : {})
+    };
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const apiRes = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contents, generationConfig }),
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+    return apiRes;
+  } catch (err) {
+    clearTimeout(timer);
+    throw err;
+  }
 }
 
 module.exports = async function handler(req, res) {
@@ -56,43 +81,33 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ ok: false, error: "Missing base64 image payload." });
   }
 
-  const payload = {
-    contents: [{
-      parts: [
-        { text: prompt },
-        { inlineData: { mimeType, data: base64 } }
-      ]
-    }],
-    generationConfig: {
-      responseMimeType: "application/json"
-    }
-  };
+  const contents = [{
+    parts: [
+      { text: prompt },
+      { inlineData: { mimeType, data: base64 } }
+    ]
+  }];
 
-  let lastError = "No candidate model succeeded.";
+  const attempts = [];
 
   for (const model of CANDIDATE_GEMINI_MODELS) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 20000);
     try {
-      const modelPayload = {
-        contents: payload.contents,
-        generationConfig: {
-          responseMimeType: "application/json",
-          ...(model.startsWith("gemini-2.5") ? { thinkingConfig: { thinkingBudget: 0 } } : {})
+      let apiRes = await queryGeminiModel(model, apiKey, contents, model.startsWith("gemini-2.5"));
+
+      // If 2.5 rejected thinkingConfig, retry the same model without it
+      if (!apiRes.ok && model.startsWith("gemini-2.5") && apiRes.status === 400) {
+        const firstErr = await apiRes.text().catch(() => "");
+        if (firstErr.toLowerCase().includes("thinking")) {
+          apiRes = await queryGeminiModel(model, apiKey, contents, false);
+        } else {
+          attempts.push(`${model} HTTP 400: ${firstErr.slice(0, 160)}`);
+          continue;
         }
-      };
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const apiRes = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(modelPayload),
-        signal: controller.signal
-      });
-      clearTimeout(timer);
+      }
 
       if (!apiRes.ok) {
         const errText = await apiRes.text().catch(() => "");
-        lastError = `${model} HTTP ${apiRes.status}: ${errText.slice(0, 200)}`;
+        attempts.push(`${model} HTTP ${apiRes.status}: ${errText.slice(0, 160)}`);
         continue;
       }
 
@@ -101,20 +116,20 @@ module.exports = async function handler(req, res) {
       const text = (parts.find((p) => p && typeof p.text === "string" && !p.thought) || parts[0] || {}).text;
 
       if (!text) {
-        lastError = `${model} returned empty content.`;
+        const blockReason = data?.promptFeedback?.blockReason || data?.candidates?.[0]?.finishReason || "empty content";
+        attempts.push(`${model}: ${blockReason}`);
         continue;
       }
 
       return res.status(200).json({ ok: true, model, text });
     } catch (err) {
-      clearTimeout(timer);
-      lastError = `${model}: ${err.message || "request failed"}`;
+      attempts.push(`${model}: ${err.message || "request failed"}`);
     }
   }
 
   return res.status(502).json({
     ok: false,
     error: "All candidate Gemini models failed.",
-    detail: lastError
+    detail: attempts.join(" | ")
   });
 };

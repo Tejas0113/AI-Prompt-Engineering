@@ -1970,7 +1970,7 @@
   </div>
 
   <!-- RESULTS SECTION -->
-  <main class="results-container" id="resultsSection">
+  <main class="results-container" id="resultsSection" style="scroll-margin-top: 90px;">
     <!-- Master Report Header (Clean & Uncluttered) -->
     <section class="report-master-header">
       <div class="report-top-meta-row">
@@ -1989,6 +1989,7 @@
 
       <h2 class="report-title-text" id="reportTitle">Visual Intelligence Report</h2>
       <p class="report-subtitle-text" id="reportSubtitle">Identified Subject: Visual Entity</p>
+      <div id="apiNoticeBanner" style="display: none; margin-top: 0.75rem; padding: 0.65rem 0.9rem; border-radius: 10px; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.45;"></div>
     </section>
 
     <!-- TWO CLEAR SECTIONS VIEW SWITCHER -->
@@ -3341,9 +3342,9 @@ Return ONLY a valid JSON object matching this schema:
 
     const CANDIDATE_GEMINI_MODELS = [
       "gemini-2.5-flash",
-      "gemini-2.5-flash-lite",
       "gemini-2.0-flash",
-      "gemini-1.5-flash"
+      "gemini-2.5-flash-lite",
+      "gemini-2.0-flash-lite"
     ];
 
     // Master Analysis Runner with Smooth Progress Transitions
@@ -3370,6 +3371,11 @@ Return ONLY a valid JSON object matching this schema:
       const apiKey = (localStorage.getItem("gemini_api_key") || DEFAULT_GEMINI_API_KEY).trim();
       let analysisSuccess = false;
       let apiNotice = "";
+      const noticeBanner = document.getElementById("apiNoticeBanner");
+      if (noticeBanner) {
+        noticeBanner.style.display = "none";
+        noticeBanner.textContent = "";
+      }
       const targetInput = selectedFileObject || selectedImageSrc;
 
       // 1. Try User-Provided API Key directly if present
@@ -3416,7 +3422,11 @@ Return ONLY a valid JSON object matching this schema:
         await simulateSmartDemo(updateProgress);
         if (apiNotice && !apiNotice.includes("HTTP 404") && !apiNotice.includes("HTTP 405")) {
           const badge = document.getElementById("reportEngineBadge");
-          if (badge) badge.textContent = `LOCAL CV FALLBACK (${apiNotice.slice(0, 48)})`;
+          if (badge) badge.textContent = "LOCAL CV FALLBACK (API NOTICE)";
+          if (noticeBanner) {
+            noticeBanner.style.display = "block";
+            noticeBanner.textContent = `Live API fallback notice: ${apiNotice}`;
+          }
         }
       }
 
@@ -3579,7 +3589,8 @@ Return ONLY a valid JSON object matching this schema:
 
     // Universal Intelligent Normalizer: Defensively Maps ANY Gemini Output Structure
     function validateAndNormalizeReport(data) {
-      if (!data) data = {};
+      if (Array.isArray(data)) data = data[0] || {};
+      if (!data || typeof data !== "object") data = {};
 
       // 1. Detect Subject / Title
       const detectedSubject = data.image_subject || data.title || 
