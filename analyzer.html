@@ -1950,7 +1950,7 @@
       <div class="console-footer-bar">
         <div class="engine-indicator-text">
           <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-emerald);"></span>
-          <span>Engine Status: <strong>Live Gemini Flash Vision Connected</strong></span>
+          <span>Engine Status: <strong id="consoleEngineStatus">Local Forensic CV Engine Ready</strong></span>
         </div>
         <button class="btn-agent-submit" id="submitBtn" onclick="runAnalysis()" disabled>
           <span>⚡ Run Multimodal Analysis</span>
@@ -2533,26 +2533,61 @@
     let selectedFileObject = null;
     let currentEntities = [];
     let currentReportData = null;
+    let serverApiConfigured = false;
 
     // Load API Key on Startup (kept strictly in user's browser localStorage, never hardcoded)
-    window.addEventListener("DOMContentLoaded", () => {
-      const storedKey = (localStorage.getItem("gemini_api_key") || DEFAULT_GEMINI_API_KEY).trim();
+    window.addEventListener("DOMContentLoaded", async () => {
+      let storedKey = (localStorage.getItem("gemini_api_key") || DEFAULT_GEMINI_API_KEY).trim();
+      // Clear legacy invalid token if previously cached
+      if (storedKey.startsWith("AQ.")) {
+        localStorage.removeItem("gemini_api_key");
+        storedKey = "";
+      }
       updateApiBadge(storedKey);
+
+      // Keep bounding box overlay synced whenever hudImage resizes
+      const hudImgEl = document.getElementById("hudImage");
+      if (hudImgEl && typeof ResizeObserver !== "undefined") {
+        new ResizeObserver(() => drawReticles()).observe(hudImgEl);
+      }
 
       // Default select preset 1 for immediate preview
       selectPreset(1);
+
+      // Check if Vercel serverless /api/analyze is active with GEMINI_API_KEY
+      if (window.location.protocol.startsWith("http")) {
+        try {
+          const resp = await fetch("/api/analyze", { method: "GET" });
+          if (resp.ok) {
+            const info = await resp.json();
+            serverApiConfigured = Boolean(info && info.configured);
+            updateApiBadge(storedKey);
+          }
+        } catch (e) {
+          // Local static server without /api/analyze — keep local CV mode cleanly
+        }
+      }
     });
 
     function updateApiBadge(key) {
       const pill = document.getElementById("apiStatusPill");
-      if (key && key.startsWith("AQ.")) {
+      const statusEl = document.getElementById("consoleEngineStatus");
+      if (key && key.startsWith("AIza")) {
         pill.innerHTML = `<span class="pulse-dot"></span><span>GEMINI VISION ACTIVE (${key.slice(0, 7)}...)</span>`;
         pill.style.borderColor = "var(--dark-purple-border)";
         pill.style.color = "var(--dark-purple-badge)";
+        if (statusEl) statusEl.textContent = "Live Gemini Vision API Connected";
       } else if (key) {
         pill.innerHTML = `<span class="pulse-dot"></span><span>API READY (${key.slice(0, 5)}...)</span>`;
+        if (statusEl) statusEl.textContent = "Live Vision API Key Configured";
+      } else if (serverApiConfigured) {
+        pill.innerHTML = `<span class="pulse-dot"></span><span>LIVE GEMINI VISION (SERVER READY)</span>`;
+        pill.style.borderColor = "var(--dark-purple-border)";
+        pill.style.color = "var(--dark-purple-badge)";
+        if (statusEl) statusEl.textContent = "Live Gemini Vision API Ready (Serverless Backend)";
       } else {
         pill.innerHTML = `<span class="pulse-dot"></span><span>LOCAL CV MODE &bull; SET GEMINI KEY</span>`;
+        if (statusEl) statusEl.textContent = "Local Forensic CV Engine Ready (Click top pill to add Gemini key)";
       }
     }
 
@@ -3305,12 +3340,10 @@ Return ONLY a valid JSON object matching this schema:
 }`;
 
     const CANDIDATE_GEMINI_MODELS = [
-      "gemini-3.1-flash-lite",
-      "gemini-3.5-flash-lite",
-      "gemini-3.1-flash-lite-preview",
-      "gemini-3-flash-preview",
-      "gemini-3.6-flash",
-      "gemini-3.8-flash"
+      "gemini-2.5-flash",
+      "gemini-2.5-flash-lite",
+      "gemini-2.0-flash",
+      "gemini-1.5-flash"
     ];
 
     // Master Analysis Runner with Smooth Progress Transitions
@@ -3334,27 +3367,41 @@ Return ONLY a valid JSON object matching this schema:
       updateProgress("1", 20, "Sampling Raw Visual Pixels & Calculating Aspect...");
       await new Promise(r => setTimeout(r, 150));
 
-      const apiKey = localStorage.getItem("gemini_api_key") || DEFAULT_GEMINI_API_KEY;
+      const apiKey = (localStorage.getItem("gemini_api_key") || DEFAULT_GEMINI_API_KEY).trim();
       let analysisSuccess = false;
+      const targetInput = selectedFileObject || selectedImageSrc;
 
-      // Try Live Multimodal Gemini API first if API key is present
-      if (apiKey && apiKey.trim() !== "") {
+      // 1. Try User-Provided API Key directly if present
+      if (apiKey !== "" && targetInput) {
         try {
           updateProgress("2", 40, "Preparing Optimized Payload for Gemini Vision...");
-          const targetInput = selectedFileObject || selectedImageSrc;
-
-          if (targetInput) {
-            updateProgress("3", 65, "Querying Gemini Multimodal Vision Intelligence...");
-            const reportData = await callGeminiVisionAPI(targetInput, apiKey, updateProgress);
-            if (reportData) {
-              updateProgress("4", 85, "Structuring Human Story & 14-Module Audit...");
-              await new Promise(r => setTimeout(r, 150));
-              renderUnifiedReport(reportData, "LIVE GEMINI FLASH VISION");
-              analysisSuccess = true;
-            }
+          updateProgress("3", 65, "Querying Gemini Multimodal Vision Intelligence...");
+          const reportData = await callGeminiVisionAPI(targetInput, apiKey, updateProgress);
+          if (reportData) {
+            updateProgress("4", 85, "Structuring Human Story & 14-Module Audit...");
+            await new Promise(r => setTimeout(r, 150));
+            renderUnifiedReport(reportData, "LIVE GEMINI FLASH VISION");
+            analysisSuccess = true;
           }
         } catch (apiErr) {
-          console.warn("Live Gemini API call notice, activating Smart Computer Vision Engine:", apiErr);
+          console.warn("Direct Gemini API call notice:", apiErr);
+        }
+      }
+
+      // 2. Try Vercel Serverless Proxy (/api/analyze) when hosted on Vercel
+      if (!analysisSuccess && serverApiConfigured && targetInput) {
+        try {
+          updateProgress("2", 40, "Preparing Optimized Payload for Serverless Vision API...");
+          updateProgress("3", 65, "Querying Gemini Vision via /api/analyze...");
+          const reportData = await callVercelProxyAPI(targetInput, updateProgress);
+          if (reportData) {
+            updateProgress("4", 85, "Structuring Human Story & 14-Module Audit...");
+            await new Promise(r => setTimeout(r, 150));
+            renderUnifiedReport(reportData, "LIVE GEMINI FLASH VISION");
+            analysisSuccess = true;
+          }
+        } catch (proxyErr) {
+          console.warn("Serverless /api/analyze fallback notice:", proxyErr);
         }
       }
 
@@ -3374,6 +3421,9 @@ Return ONLY a valid JSON object matching this schema:
 
       // Apply active view tab based on currentAnalysisMode
       switchViewTab(currentAnalysisMode);
+
+      // Redraw bounding boxes after #resultsSection is visible so clientWidth > 0
+      requestAnimationFrame(() => drawReticles());
 
       // Smooth scroll to results
       setTimeout(() => {
@@ -3410,7 +3460,40 @@ Return ONLY a valid JSON object matching this schema:
       if (firstBrace !== -1 && lastBrace !== -1 && lastBrace >= firstBrace) {
         clean = clean.substring(firstBrace, lastBrace + 1);
       }
+      // Strip trailing commas before } or ] to prevent minor LLM JSON formatting errors
+      clean = clean.replace(/,\s*([}\]])/g, "$1");
       return clean;
+    }
+
+    // Call Vercel Serverless Proxy (/api/analyze) so GEMINI_API_KEY stays safely on server
+    async function callVercelProxyAPI(fileOrBlobOrSrc, updateProgress) {
+      const { mimeType, base64 } = await prepareOptimizedBase64(fileOrBlobOrSrc);
+      if (!base64) throw new Error("Failed to encode image.");
+
+      if (updateProgress) updateProgress("3", 70, "Running Multimodal Vision Audit on Server...");
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 20000);
+
+      const res = await fetch("/api/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mimeType,
+          base64,
+          prompt: SYSTEM_INTELLIGENCE_PROMPT
+        }),
+        signal: controller.signal
+      });
+      clearTimeout(timeoutId);
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok || !data.text) {
+        throw new Error(data.error || `Server returned HTTP ${res.status}`);
+      }
+
+      const cleanJson = extractCleanJson(data.text);
+      const parsed = JSON.parse(cleanJson);
+      return validateAndNormalizeReport(parsed);
     }
 
     // Call Gemini API with Auto-Model Fallback & Timeout
@@ -3462,7 +3545,8 @@ Return ONLY a valid JSON object matching this schema:
             continue;
           }
 
-          const rawText = jsonResp.candidates[0].content.parts[0].text;
+          const parts = jsonResp.candidates[0].content.parts || [];
+          const rawText = (parts.find(p => p && typeof p.text === "string" && !p.thought) || parts[0] || {}).text || "";
           const cleanJson = extractCleanJson(rawText);
           const parsed = JSON.parse(cleanJson);
 
@@ -3730,6 +3814,7 @@ Return ONLY a valid JSON object matching this schema:
         requestAnimationFrame(() => {
           p1Wrap.classList.remove("fade-out");
           p2Wrap.classList.remove("fade-out");
+          drawReticles();
         });
       }, 150);
     }
@@ -3745,6 +3830,8 @@ Return ONLY a valid JSON object matching this schema:
         data = DEMO_PRESETS[3];
       } else if (selectedImageFilename && selectedImageFilename.includes("sneaker")) {
         data = DEMO_PRESETS[4];
+      } else if (selectedImageFilename && selectedImageFilename.includes("taj mahal")) {
+        data = DEMO_PRESETS[5];
       } else {
         // Dynamic smart fallback for custom image
         data = generateDynamicReport(selectedImageFilename || "Custom Uploaded Image");
@@ -4387,9 +4474,13 @@ Return ONLY a valid JSON object matching this schema:
           let ymin = 0.25, xmin = 0.25, ymax = 0.75, xmax = 0.75;
           if (obj.box) {
             try {
-              const cleaned = obj.box.replace(/[\[\]]/g, "").split(",").map(Number);
-              if (cleaned.length === 4) {
-                [ymin, xmin, ymax, xmax] = cleaned;
+              const cleaned = Array.isArray(obj.box)
+                ? obj.box.map(Number)
+                : String(obj.box).replace(/[\[\]]/g, "").split(",").map(Number);
+              if (cleaned.length === 4 && cleaned.every(n => !Number.isNaN(n))) {
+                const maxVal = Math.max(...cleaned);
+                const scale = maxVal > 1 ? 1000 : 1;
+                [ymin, xmin, ymax, xmax] = cleaned.map(n => Math.max(0, Math.min(1, n / scale)));
               }
             } catch (e) {}
           }
