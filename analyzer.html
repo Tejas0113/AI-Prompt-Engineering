@@ -3804,7 +3804,7 @@ Return ONLY a valid JSON object matching this schema:
         attributes: attributes,
         scene: scene,
         spatial: spatial,
-        ocr: repRaw.ocr || [],
+        ocr: Array.isArray(repRaw.ocr) ? repRaw.ocr : [],
         composition: composition,
         quality: quality,
         contextual: contextual,
