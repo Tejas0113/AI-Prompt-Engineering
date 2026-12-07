@@ -3341,10 +3341,12 @@ Return ONLY a valid JSON object matching this schema:
 }`;
 
     const CANDIDATE_GEMINI_MODELS = [
-      "gemini-2.5-flash",
-      "gemini-2.0-flash",
-      "gemini-2.5-flash-lite",
-      "gemini-2.0-flash-lite"
+      "gemini-3.8-flash",
+      "gemini-3.6-flash",
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite",
+      "gemini-3-flash-preview",
+      "gemini-2.5-flash"
     ];
 
     // Master Analysis Runner with Smooth Progress Transitions
@@ -3416,11 +3418,11 @@ Return ONLY a valid JSON object matching this schema:
         }
       }
 
-      // If Live API was not available or encountered 503/timeout, execute Smart Local CV Engine
+      // If Live API was not available or encountered error/timeout, execute Smart Local CV Engine
       if (!analysisSuccess) {
         updateProgress("3", 60, "Activating Local Forensic Computer Vision Engine...");
         await simulateSmartDemo(updateProgress);
-        if (apiNotice && !apiNotice.includes("HTTP 404") && !apiNotice.includes("HTTP 405")) {
+        if (apiNotice && !apiNotice.startsWith("PROXY_MISSING_404")) {
           const badge = document.getElementById("reportEngineBadge");
           if (badge) badge.textContent = "LOCAL CV FALLBACK (API NOTICE)";
           if (noticeBanner) {
@@ -3491,7 +3493,7 @@ Return ONLY a valid JSON object matching this schema:
 
       if (updateProgress) updateProgress("3", 70, "Running Multimodal Vision Audit on Server...");
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 35000);
+      const timeoutId = setTimeout(() => controller.abort(), 45000);
 
       const res = await fetch("/api/analyze", {
         method: "POST",
@@ -3504,6 +3506,10 @@ Return ONLY a valid JSON object matching this schema:
         signal: controller.signal
       });
       clearTimeout(timeoutId);
+
+      if (res.status === 404 || res.status === 405) {
+        throw new Error(`PROXY_MISSING_${res.status}`);
+      }
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok || !data.text) {
