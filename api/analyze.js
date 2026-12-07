@@ -72,13 +72,20 @@ module.exports = async function handler(req, res) {
 
   for (const model of CANDIDATE_GEMINI_MODELS) {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 14000);
+    const timer = setTimeout(() => controller.abort(), 20000);
     try {
+      const modelPayload = {
+        contents: payload.contents,
+        generationConfig: {
+          responseMimeType: "application/json",
+          ...(model.startsWith("gemini-2.5") ? { thinkingConfig: { thinkingBudget: 0 } } : {})
+        }
+      };
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
       const apiRes = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(modelPayload),
         signal: controller.signal
       });
       clearTimeout(timer);

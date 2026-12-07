@@ -3191,7 +3191,7 @@
 
         img.onload = () => {
           if (objectUrl) URL.revokeObjectURL(objectUrl);
-          const maxDim = 1600;
+          const maxDim = 1200;
           let w = img.naturalWidth || img.width;
           let h = img.naturalHeight || img.height;
 
@@ -3211,7 +3211,7 @@
             canvas.height = h;
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, w, h);
-            const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
             const base64 = dataUrl.split(",")[1];
             resolve({ mimeType: "image/jpeg", base64: base64 });
           } catch (e) {
@@ -3369,6 +3369,7 @@ Return ONLY a valid JSON object matching this schema:
 
       const apiKey = (localStorage.getItem("gemini_api_key") || DEFAULT_GEMINI_API_KEY).trim();
       let analysisSuccess = false;
+      let apiNotice = "";
       const targetInput = selectedFileObject || selectedImageSrc;
 
       // 1. Try User-Provided API Key directly if present
@@ -3384,23 +3385,27 @@ Return ONLY a valid JSON object matching this schema:
             analysisSuccess = true;
           }
         } catch (apiErr) {
+          apiNotice = apiErr.message || "Direct API error";
           console.warn("Direct Gemini API call notice:", apiErr);
         }
       }
 
-      // 2. Try Vercel Serverless Proxy (/api/analyze) when hosted on Vercel
-      if (!analysisSuccess && serverApiConfigured && targetInput) {
+      // 2. Always try Vercel Serverless Proxy (/api/analyze) when hosted over HTTP(S)
+      if (!analysisSuccess && window.location.protocol.startsWith("http") && targetInput) {
         try {
           updateProgress("2", 40, "Preparing Optimized Payload for Serverless Vision API...");
           updateProgress("3", 65, "Querying Gemini Vision via /api/analyze...");
           const reportData = await callVercelProxyAPI(targetInput, updateProgress);
           if (reportData) {
+            serverApiConfigured = true;
+            updateApiBadge(apiKey);
             updateProgress("4", 85, "Structuring Human Story & 14-Module Audit...");
             await new Promise(r => setTimeout(r, 150));
             renderUnifiedReport(reportData, "LIVE GEMINI FLASH VISION");
             analysisSuccess = true;
           }
         } catch (proxyErr) {
+          apiNotice = proxyErr.message || "Server API unavailable";
           console.warn("Serverless /api/analyze fallback notice:", proxyErr);
         }
       }
@@ -3409,6 +3414,10 @@ Return ONLY a valid JSON object matching this schema:
       if (!analysisSuccess) {
         updateProgress("3", 60, "Activating Local Forensic Computer Vision Engine...");
         await simulateSmartDemo(updateProgress);
+        if (apiNotice && !apiNotice.includes("HTTP 404") && !apiNotice.includes("HTTP 405")) {
+          const badge = document.getElementById("reportEngineBadge");
+          if (badge) badge.textContent = `LOCAL CV FALLBACK (${apiNotice.slice(0, 48)})`;
+        }
       }
 
       updateProgress("5", 100, "Finalizing Multimodal Dossier...");
@@ -3472,7 +3481,7 @@ Return ONLY a valid JSON object matching this schema:
 
       if (updateProgress) updateProgress("3", 70, "Running Multimodal Vision Audit on Server...");
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 20000);
+      const timeoutId = setTimeout(() => controller.abort(), 35000);
 
       const res = await fetch("/api/analyze", {
         method: "POST",
@@ -3488,7 +3497,8 @@ Return ONLY a valid JSON object matching this schema:
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok || !data.text) {
-        throw new Error(data.error || `Server returned HTTP ${res.status}`);
+        const msg = data.detail || data.error || `HTTP ${res.status}`;
+        throw new Error(msg);
       }
 
       const cleanJson = extractCleanJson(data.text);
@@ -3523,14 +3533,22 @@ Return ONLY a valid JSON object matching this schema:
           if (updateProgress) updateProgress("3", 70, `Querying ${model} Multimodal Vision...`);
           const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
-          // 15s timeout per candidate
+          const modelPayload = {
+            contents: payload.contents,
+            generationConfig: {
+              responseMimeType: "application/json",
+              ...(model.startsWith("gemini-2.5") ? { thinkingConfig: { thinkingBudget: 0 } } : {})
+            }
+          };
+
+          // 20s timeout per candidate
           const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 15000);
+          const timeoutId = setTimeout(() => controller.abort(), 20000);
 
           const res = await fetch(endpoint, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
+            body: JSON.stringify(modelPayload),
             signal: controller.signal
           });
           clearTimeout(timeoutId);
